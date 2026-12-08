@@ -85,6 +85,13 @@ export default function ContactPage() {
               </div>
 
               <div>
+                <h2 className="eyebrow mb-5">Curriculum vitae</h2>
+                <a href={profile.cv} download="Tanmoy_Chakraborty_CV.pdf" data-cursor="CV" className="btn btn-outline">
+                  Download CV
+                </a>
+              </div>
+
+              <div>
                 <h2 className="eyebrow mb-5">Open to</h2>
                 <ul className="flex flex-col gap-5">
                   {availability.map((a) => (

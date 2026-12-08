@@ -152,7 +152,7 @@ export const profile = {
   /** From the CV. International format, digits only (used for wa.me links). */
   whatsapp: "919612134190",
   whatsappDisplay: "+91 96121 34190",
-  cv: "/cv/Tanmoy_Chakraborty_CV.pdf",
+  cv: "/cv.pdf",
   intro:
     "Senior Graphic Designer crafting brand identities, campaign creatives and motion content that help businesses stand out.",
   about: [

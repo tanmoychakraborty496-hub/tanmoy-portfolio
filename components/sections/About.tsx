@@ -7,6 +7,7 @@ import { SplitReveal } from "@/components/ui/SplitReveal";
 import { StatGrid } from "@/components/ui/StatGrid";
 import { AchievementList } from "@/components/ui/AchievementList";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { Magnetic } from "@/components/ui/Magnetic";
 import { achievements, languages, profile, stats } from "@/lib/content";
 
 export function About() {
@@ -68,6 +69,13 @@ export function About() {
               <dt className="eyebrow">Speaks</dt>
               <dd>{languages.join(" · ")}</dd>
             </dl>
+            <div className="mt-10">
+              <Magnetic>
+                <a href={profile.cv} download="Tanmoy_Chakraborty_CV.pdf" data-cursor="CV" className="btn btn-outline">
+                  Download CV
+                </a>
+              </Magnetic>
+            </div>
           </div>
 
           <StatGrid stats={stats} className="self-start lg:col-span-6 xl:col-span-5 xl:col-start-8" />
