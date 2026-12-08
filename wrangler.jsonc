@@ -14,5 +14,7 @@
   // next/image optimisation via Cloudflare Images (Free plan: 5,000 unique
   // transformations/month, never billed — new ones error past the limit).
   "images": { "binding": "IMAGES" },
+  // Per-version preview URLs (used for non-main branch previews).
+  "preview_urls": true,
   "observability": { "enabled": true }
 }
