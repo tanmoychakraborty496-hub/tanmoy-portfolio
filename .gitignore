@@ -42,3 +42,8 @@ next-env.d.ts
 
 # private reference material (not part of the site)
 /referece/
+
+# Cloudflare / OpenNext build output and local secrets
+/.open-next/
+/.wrangler/
+.dev.vars*

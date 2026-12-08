@@ -14,11 +14,9 @@ export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
 }
 
-/**
- * Every part of this page depends on the project slug, so there is no shared
- * shell to prefetch across links; pages are still prerendered per project.
- */
-export const instant = false;
+// `export const instant = false` (partial-prefetching opt-out) is removed
+// while cacheComponents is off for Cloudflare — see next.config.ts. Restore it
+// when cacheComponents/partialPrefetching are re-enabled.
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
