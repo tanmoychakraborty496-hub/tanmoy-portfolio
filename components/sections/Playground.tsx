@@ -85,7 +85,9 @@ export function Playground() {
       <div className="container-x">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <SectionLabel index="04" title="Creative playground" id="playground-title" />
+            <SectionLabel as="h2" id="playground-title">
+          Creative playground
+        </SectionLabel>
             <p className="type-section mt-6">
               Play<span className="text-coral">ground</span>
             </p>

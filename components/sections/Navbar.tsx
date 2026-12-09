@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { useSite } from "@/components/providers/SiteProvider";
 import { nav, profile } from "@/lib/content";
+import { EmailLink } from "@/components/ui/EmailLink";
 
 export function Navbar() {
   const { ready, scrollTo } = useSite();
@@ -68,8 +69,8 @@ export function Navbar() {
     <>
       <header
         ref={bar}
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-500 ${
-          scrolled ? "border-b border-line bg-ink/70 backdrop-blur-xl" : "border-b border-transparent"
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter] duration-500 ${
+          scrolled ? "bg-ink/70 backdrop-blur-xl" : ""
         }`}
         style={{ visibility: "hidden", viewTransitionName: "site-header" }}
       >
@@ -89,12 +90,12 @@ export function Navbar() {
             <span className="text-coral">.</span>
           </Link>
 
-          <a
-            href={`mailto:${profile.email}`}
+          <EmailLink
+            to={profile.email}
             className="link-underline hidden font-sans tabular-nums text-xs tracking-wide text-muted transition-colors hover:text-coral lg:block"
           >
             {profile.email}
-          </a>
+          </EmailLink>
 
           <ul className="hidden items-center gap-8 md:flex">
             {nav.map((item) => (
@@ -162,9 +163,9 @@ export function Navbar() {
         </ul>
         <div className="flex flex-col gap-2">
           <span className="eyebrow">Say hello</span>
-          <a href={`mailto:${profile.email}`} tabIndex={open ? 0 : -1} className="text-lg break-all">
+          <EmailLink to={profile.email} tabIndex={open ? 0 : -1} className="text-lg break-all">
             {profile.email}
-          </a>
+          </EmailLink>
         </div>
       </div>
     </>

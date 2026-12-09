@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { gsap, SplitText, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { useSite } from "@/components/providers/SiteProvider";
 import { profile } from "@/lib/content";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 
 /** Oversized editorial headline with masked word reveal. */
 export function ContactHero() {
@@ -19,25 +20,17 @@ export function ContactHero() {
       const tl = gsap.timeline({ delay: 0.1 });
       tl.from(".contact-meta", { autoAlpha: 0, y: 16, duration: 0.8 })
         .from(split.words, { yPercent: 120, duration: 1.3, stagger: 0.06, ease: "power4.out" }, "-=0.5")
-        .from(".contact-intro", { autoAlpha: 0, y: 24, duration: 1, stagger: 0.1 }, "-=0.9")
-        .from(".contact-rule", { scaleX: 0, duration: 1.4, ease: "expo.out" }, "-=1");
+        .from(".contact-intro", { autoAlpha: 0, y: 24, duration: 1, stagger: 0.1 }, "-=0.9");
       return () => split.revert();
     },
     { scope: root, dependencies: [ready] },
   );
 
   return (
-    <header ref={root} className="container-x" style={{ visibility: "hidden" }}>
+    <header ref={root} className="container-x pb-16 sm:pb-24" style={{ visibility: "hidden" }}>
       <div className="contact-meta flex flex-wrap items-center gap-4">
-        <span className="eyebrow !text-coral">Contact</span>
-        <span className="h-px w-10 bg-line-strong" />
-        <span className="flex items-center gap-2.5">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
-          </span>
-          <span className="eyebrow !text-paper/80">Available for new projects</span>
-        </span>
+        <SectionLabel as="span">Contact</SectionLabel>
+        <SectionLabel as="span" tone="live">Available for new projects</SectionLabel>
       </div>
 
       <h1 className="contact-title type-display-xl mt-10">
@@ -53,7 +46,6 @@ export function ContactHero() {
           {profile.role} based in {profile.location}. {profile.availability}.
         </p>
       </div>
-      <div className="contact-rule mt-16 h-px origin-left bg-line-strong sm:mt-24" />
     </header>
   );
 }

@@ -87,7 +87,9 @@ export function Services() {
       <div className="container-x">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <SectionLabel index="02" title="What I do" id="services-title" />
+            <SectionLabel as="h2" id="services-title">
+          What I do
+        </SectionLabel>
             <p className="svc-title type-display mt-8">
               {["What", "I", "Do"].map((w, i) => (
                 <span key={w} className="inline-block overflow-hidden pr-[0.18em] align-bottom">

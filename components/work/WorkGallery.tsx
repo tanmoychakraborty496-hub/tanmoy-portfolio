@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { useSite } from "@/components/providers/SiteProvider";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import {
   mediaKinds,
   previewMedia,
@@ -100,7 +101,7 @@ export function WorkGallery({ projects }: { projects: CaseStudy[] }) {
     <div ref={root} className="scroll-mt-24">
       {/* Compact filter bar */}
       <div className={`container-x work-filterbar`}>
-        <div className="flex flex-col gap-4 border-y border-line py-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 py-4 md:flex-row md:items-center md:justify-between">
           <div
             role="group"
             aria-label="Filter projects by category"
@@ -140,9 +141,8 @@ export function WorkGallery({ projects }: { projects: CaseStudy[] }) {
           return (
             <li key={cs.slug} className={shown ? "" : "hidden"}>
               {view.dividerBefore === cs.slug ? (
-                <div className="flex items-center gap-4 border-t border-line pb-2 pt-14">
-                  <span className="h-px w-8 bg-coral" aria-hidden />
-                  <span className="eyebrow !text-paper/80">Additional projects</span>
+                <div className="flex items-center gap-4 pb-2 pt-14">
+                  <SectionLabel>Additional projects</SectionLabel>
                   <span className="hidden text-xs text-dim sm:inline">
                     Collections and projects without confirmed dates
                   </span>
@@ -151,7 +151,6 @@ export function WorkGallery({ projects }: { projects: CaseStudy[] }) {
               <ProjectRow
                 cs={cs}
                 side={view.side.get(cs.slug) ?? "left"}
-                first={view.visible[0]?.slug === cs.slug || view.dividerBefore === cs.slug}
               />
             </li>
           );
@@ -166,7 +165,7 @@ export function WorkGallery({ projects }: { projects: CaseStudy[] }) {
 
 /* ───────────────────────── Row ───────────────────────── */
 
-function ProjectRow({ cs, side, first }: { cs: CaseStudy; side: "left" | "right"; first: boolean }) {
+function ProjectRow({ cs, side }: { cs: CaseStudy; side: "left" | "right" }) {
   const media = previewMedia(cs);
   const kinds = mediaKinds(cs);
   const href = `/work/${cs.slug}`;
@@ -185,9 +184,7 @@ function ProjectRow({ cs, side, first }: { cs: CaseStudy; side: "left" | "right"
       onMouseEnter={(e) => onHover(e, true)}
       onMouseLeave={(e) => onHover(e, false)}
       aria-labelledby={`${cs.slug}-title`}
-      className={`group/row grid grid-cols-1 items-center gap-8 py-14 sm:py-16 lg:grid-cols-12 lg:gap-x-16 lg:py-20 ${
-        first ? "" : "border-t border-line"
-      }`}
+      className={`group/row grid grid-cols-1 items-center gap-8 py-14 sm:py-16 lg:grid-cols-12 lg:gap-x-16 lg:py-20`}
     >
       {/* Media side */}
       <div data-row-media className={`lg:col-span-7 ${flip ? "lg:order-2" : ""} ${media ? "" : "hidden lg:block"}`}>
@@ -203,9 +200,7 @@ function ProjectRow({ cs, side, first }: { cs: CaseStudy; side: "left" | "right"
       {/* Info side */}
       <div data-row-info className={`flex flex-col items-start lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
         <div className="flex w-full items-center justify-between gap-4 font-sans font-semibold text-[0.7rem] uppercase tracking-[var(--tracking-label)] text-muted">
-          <p className="flex min-w-0 items-center gap-3">
-            <span className="text-coral">{cs.index}</span>
-            <span className="h-px w-5 shrink-0 bg-line-strong" aria-hidden />
+          <p className="min-w-0">
             <span className="line-clamp-2">
               {cs.client}
               {cs.parent ? <span className="text-dim"> · {cs.parent}</span> : null}
@@ -233,7 +228,7 @@ function ProjectRow({ cs, side, first }: { cs: CaseStudy; side: "left" | "right"
           ))}
         </ul>
 
-        <div className="mt-8 flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-5">
+        <div className="mt-8 flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-5">
           <Link
             href={href}
             data-cursor="View"

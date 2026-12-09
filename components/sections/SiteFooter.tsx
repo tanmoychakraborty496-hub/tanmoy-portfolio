@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSite } from "@/components/providers/SiteProvider";
 import { profile, socials, whatsappHref } from "@/lib/content";
+import { EmailLink } from "@/components/ui/EmailLink";
 
 /** Refined site footer — wordmark, navigation, contact and socials. */
 export function SiteFooter() {
@@ -26,7 +27,7 @@ export function SiteFooter() {
     {
       title: "Direct",
       links: [
-        { label: "Email", href: `mailto:${profile.email}` },
+        { label: "Email", href: `mailto:${profile.email}`, email: profile.email },
         { label: "WhatsApp", href: whatsappHref(), external: true },
         { label: "Download CV", href: profile.cv, download: true },
       ],
@@ -34,7 +35,7 @@ export function SiteFooter() {
   ] as const;
 
   return (
-    <footer className="relative mt-32 overflow-hidden border-t border-line sm:mt-40">
+    <footer className="relative mt-32 overflow-hidden sm:mt-40">
       <div className="container-x grid gap-14 pb-10 pt-16 sm:pt-20 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Link href="/" className="font-display inline-block text-6xl font-bold sm:text-7xl" aria-label="Home">
@@ -69,7 +70,7 @@ export function SiteFooter() {
         </nav>
       </div>
 
-      <div className="container-x flex flex-col gap-4 border-t border-line py-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="container-x flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="font-sans tabular-nums text-xs text-dim">
           © {profile.fullName}. Designed &amp; built with care.
         </p>
@@ -101,11 +102,13 @@ function FooterLink({
   href,
   external,
   download,
+  email,
 }: {
   label: string;
   href: string;
   external?: boolean;
   download?: boolean;
+  email?: string;
 }) {
   const cls =
     "group relative inline-flex overflow-hidden text-paper/85 transition-colors hover:text-coral";
@@ -115,6 +118,13 @@ function FooterLink({
       <span className="absolute bottom-0 left-0 h-px w-full origin-right scale-x-0 bg-coral transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:origin-left group-hover:scale-x-100" />
     </>
   );
+  if (email) {
+    return (
+      <EmailLink to={email} className={cls}>
+        {inner}
+      </EmailLink>
+    );
+  }
   if (href.startsWith("/") && !download) {
     return (
       <Link href={href} className={cls}>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { copyText, launchEmail } from "@/lib/email";
 
 export function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
@@ -8,12 +9,11 @@ export function CopyEmail({ email }: { email: string }) {
     <button
       type="button"
       onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(email);
+        if (await copyText(email)) {
           setCopied(true);
           setTimeout(() => setCopied(false), 1800);
-        } catch {
-          window.location.href = `mailto:${email}`;
+        } else {
+          launchEmail({ to: email });
         }
       }}
       className="link-underline mt-4 font-sans font-semibold text-xs uppercase tracking-[var(--tracking-label)] text-muted transition-colors hover:text-coral"

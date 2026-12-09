@@ -1,4 +1,5 @@
 import type { CaseStudy } from "@/lib/content";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 
 /**
  * Measurable results for a case study.
@@ -11,7 +12,7 @@ export function ResultsSlot({ results }: { results: CaseStudy["results"] }) {
   if (results.length) {
     return (
       <div className="mt-12">
-        <h2 className="eyebrow mb-5">Impact</h2>
+        <SectionLabel as="h2" className="mb-5">Impact</SectionLabel>
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">
           {results.map((r) => (
             <div key={r.label} className="bg-ink p-6">

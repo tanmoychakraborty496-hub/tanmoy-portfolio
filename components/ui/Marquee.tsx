@@ -15,7 +15,7 @@ export function Marquee({ items, duration = 40 }: { items: string[]; duration?: 
     </span>
   );
   return (
-    <div className="relative -rotate-2 overflow-hidden border-y border-line bg-surface py-6 sm:py-8" aria-hidden>
+    <div className="relative -mx-8 -rotate-2 overflow-hidden bg-surface py-6 sm:py-8" aria-hidden>
       <div className="marquee-track flex w-max" style={{ ["--marquee-duration" as string]: `${duration}s` }}>
         {row}
         {row}

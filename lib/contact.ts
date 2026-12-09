@@ -36,14 +36,20 @@ export type ContactValues = {
 
 export type FieldErrors = Partial<Record<keyof ContactValues, string>>;
 
+export type ContactErrorReason = "not-configured" | "send-failed" | "too-fast";
+
 export type ContactState =
   | { status: "idle"; values?: ContactValues }
   | { status: "invalid"; errors: FieldErrors; values: ContactValues }
   | { status: "success" }
   | {
       status: "error";
-      /** "not-configured" = no email provider set up yet. */
-      reason: "not-configured" | "send-failed";
+      /**
+       * "not-configured" = email provider key missing on the server,
+       * "send-failed"    = provider/network error,
+       * "too-fast"       = submitted faster than a person can fill the form.
+       */
+      reason: ContactErrorReason;
       values: ContactValues;
     };
 
@@ -110,8 +116,8 @@ export function validate(v: ContactValues): FieldErrors {
   return errors;
 }
 
-/** Pre-filled email body, used as a fallback when sending fails. */
-export function mailtoFor(to: string, v: ContactValues) {
+/** Pre-filled email (subject + body), used as a fallback when sending fails. */
+export function enquiryDraft(to: string, v: ContactValues) {
   const body = [
     `Name: ${v.name}`,
     `Email: ${v.email}`,
@@ -124,5 +130,5 @@ export function mailtoFor(to: string, v: ContactValues) {
     .filter((l): l is string => l !== null)
     .join("\n");
   const subject = `Project enquiry${v.projectType ? ` — ${v.projectType}` : ""}`;
-  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return { to, subject, body };
 }

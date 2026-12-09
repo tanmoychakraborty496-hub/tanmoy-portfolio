@@ -32,7 +32,9 @@ export function Toolkit() {
   return (
     <section ref={ref} id="toolkit" className="relative overflow-hidden section-y" aria-labelledby="toolkit-title">
       <div className="container-x relative z-10 pointer-events-none">
-        <SectionLabel index="06" title="Toolkit" id="toolkit-title" />
+        <SectionLabel as="h2" id="toolkit-title">
+          Toolkit
+        </SectionLabel>
         <p className="type-section mt-6">
           My <span className="text-coral">toolkit</span>
         </p>

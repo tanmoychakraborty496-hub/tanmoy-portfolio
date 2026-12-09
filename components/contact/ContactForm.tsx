@@ -4,15 +4,17 @@ import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { submitContact } from "@/app/contact/actions";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { profile, whatsappHref } from "@/lib/content";
+import { EmailLink } from "@/components/ui/EmailLink";
 import {
   FIELD_ORDER,
   LIMITS,
   budgets,
-  mailtoFor,
+  enquiryDraft,
   projectTypes,
   readValues,
   validate,
   validateField,
+  type ContactErrorReason,
   type ContactState,
   type ContactValues,
   type FieldErrors,
@@ -31,6 +33,9 @@ function FormInner({ onReset }: { onReset: () => void }) {
   const formRef = useRef<HTMLFormElement>(null);
   const startedRef = useRef<HTMLInputElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
+  // Blocks a second submit (double click / repeated Enter) until the server
+  // has answered the first one; `pending` alone flips a render too late.
+  const inFlight = useRef(false);
 
   // Client-side errors are tied to the server state they were made against,
   // so a fresh server response resets them.
@@ -52,6 +57,7 @@ function FormInner({ onReset }: { onReset: () => void }) {
 
   // After a server round-trip, focus the first invalid field or the status message.
   useEffect(() => {
+    inFlight.current = false;
     if (state.status === "invalid") {
       const first = FIELD_ORDER.find((f) => state.errors[f]);
       if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
@@ -73,6 +79,10 @@ function FormInner({ onReset }: { onReset: () => void }) {
   };
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    if (inFlight.current || pending) {
+      e.preventDefault();
+      return;
+    }
     const v = readValues(new FormData(e.currentTarget));
     const errs = validate(v);
     if (Object.keys(errs).length) {
@@ -80,7 +90,9 @@ function FormInner({ onReset }: { onReset: () => void }) {
       setClient({ for: state, errors: errs });
       const first = FIELD_ORDER.find((f) => errs[f]);
       if (first) e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
     }
+    inFlight.current = true;
   };
 
   if (state.status === "success") {
@@ -95,6 +107,7 @@ function FormInner({ onReset }: { onReset: () => void }) {
       noValidate
       className="relative"
       aria-describedby="form-status"
+      aria-busy={pending || undefined}
     >
       {/* Spam traps (hidden from people and assistive tech) */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -383,27 +396,32 @@ function SubmitButton({ pending }: { pending: boolean }) {
   );
 }
 
-function ErrorPanel({ reason, values }: { reason: "not-configured" | "send-failed"; values: ContactValues }) {
+const ERROR_COPY: Record<ContactErrorReason, { title: string; text: string }> = {
+  "too-fast": {
+    title: "That was quick — please press Send once more.",
+    text: "Your details are still filled in. Give them a quick check and send again, or reach me directly below.",
+  },
+  "not-configured": {
+    title: "Your message couldn't be sent.",
+    text: "Nothing was lost — your details are still filled in. Please send it directly instead; it's pre-filled for you.",
+  },
+  "send-failed": {
+    title: "Something went wrong sending your message.",
+    text: "Please try again in a moment, or reach me directly — your message is pre-filled below.",
+  },
+};
+
+function ErrorPanel({ reason, values }: { reason: ContactErrorReason; values: ContactValues }) {
   const summary = `Hi Tanmoy, I'm ${values.name}. ${values.projectType} · ${values.budget}\n\n${values.details}`;
+  const copy = ERROR_COPY[reason];
   return (
     <div role="alert" className="rounded-card border border-coral/40 bg-coral/[0.07] p-6">
-      <p className="font-display text-xl font-semibold">
-        {reason === "not-configured"
-          ? "The form can't send messages just yet."
-          : "Something went wrong sending your message."}
-      </p>
-      <p className="mt-2 text-sm leading-relaxed text-muted">
-        {reason === "not-configured"
-          ? "Your message is safe — nothing was lost. Send it directly instead; it's pre-filled for you."
-          : "Please try again in a moment, or reach me directly — your message is pre-filled below."}
-      </p>
+      <p className="font-display text-xl font-semibold">{copy.title}</p>
+      <p className="mt-2 text-sm leading-relaxed text-muted">{copy.text}</p>
       <div className="mt-5 flex flex-wrap gap-3">
-        <a
-          href={mailtoFor(profile.email, values)}
-          className="btn btn-primary"
-        >
+        <EmailLink {...enquiryDraft(profile.email, values)} className="btn btn-primary">
           Send via email
-        </a>
+        </EmailLink>
         <a
           href={whatsappHref(summary)}
           target="_blank"

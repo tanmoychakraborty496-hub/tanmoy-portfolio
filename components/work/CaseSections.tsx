@@ -2,6 +2,7 @@ import { MediaView } from "@/components/ui/MediaView";
 import { Reveal } from "@/components/ui/Reveal";
 import { formatPeriod } from "@/lib/dates";
 import type { CaseSection, Media } from "@/lib/content";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 
 /** Masonry gallery — keeps every image / video at its original aspect ratio. */
 export function MediaMasonry({ media, label }: { media: Media[]; label: string }) {
@@ -28,18 +29,17 @@ export function CaseSections({ sections }: { sections: CaseSection[] }) {
   if (!sections.length) return null;
   return (
     <div className="flex flex-col">
-      {sections.map((sec, i) => (
+      {sections.map((sec) => (
         <section
           key={sec.id}
           id={sec.id}
           aria-labelledby={`${sec.id}-title`}
-          className="scroll-mt-28 border-t border-line py-14 sm:py-20"
+          className="scroll-mt-28 py-14 sm:py-20"
         >
           <Reveal className="grid gap-6 lg:grid-cols-12">
-            <div className="flex items-baseline gap-4 lg:col-span-5">
-              <span className="font-sans text-xs font-semibold tabular-nums text-coral">{String(i + 1).padStart(2, "0")}</span>
+            <div className="lg:col-span-5">
               <div>
-                {sec.kicker ? <p className="eyebrow mb-3">{sec.kicker}</p> : null}
+                {sec.kicker ? <SectionLabel className="mb-3">{sec.kicker}</SectionLabel> : null}
                 <h2 id={`${sec.id}-title`} className="type-title">
                   {sec.title}
                 </h2>

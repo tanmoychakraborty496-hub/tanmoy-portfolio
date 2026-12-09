@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { gsap, SplitText, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { useSite } from "@/components/providers/SiteProvider";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 
 /** Shared max-width wrapper for the /work page. */
 
@@ -29,9 +30,9 @@ export function WorkHero({ total }: { total: number }) {
 
   return (
     <header ref={root} className="container-x" style={{ visibility: "hidden" }}>
-      <p className="work-meta eyebrow">
-        <span className="text-coral">Portfolio</span> <span className="mx-2 text-dim">/</span> Case studies
-      </p>
+      <SectionLabel className="work-meta">
+        Portfolio <span className="mx-1 text-dim">/</span> Case studies
+      </SectionLabel>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">
         <h1 className="work-title type-display lg:col-span-7">
@@ -44,7 +45,7 @@ export function WorkHero({ total }: { total: number }) {
           </p>
           <p className="work-intro flex items-center gap-3 font-sans font-semibold text-xs uppercase tracking-[var(--tracking-label)] text-muted">
             <span className="text-paper">{String(total).padStart(2, "0")} projects</span>
-            <span className="h-px w-6 bg-line-strong" aria-hidden />
+            <span className="text-dim" aria-hidden>·</span>
             <span className="text-coral">Newest first</span>
           </p>
         </div>

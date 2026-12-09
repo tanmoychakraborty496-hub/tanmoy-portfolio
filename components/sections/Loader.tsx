@@ -184,7 +184,7 @@ export function Loader() {
         </div>
 
         {/* Marquee */}
-        <div className="loader-marquee overflow-hidden whitespace-nowrap border-y border-line py-4">
+        <div className="loader-marquee overflow-hidden whitespace-nowrap py-4">
           <div className="marquee-track inline-flex" style={{ ["--marquee-duration" as string]: "22s" }}>
             {Array.from({ length: 4 }).map((_, i) => (
               <span key={i} className="font-display pr-8 text-[clamp(2.5rem,8vw,7rem)] font-semibold leading-none">

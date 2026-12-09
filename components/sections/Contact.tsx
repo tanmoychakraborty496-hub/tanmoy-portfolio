@@ -6,6 +6,9 @@ import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { useSite } from "@/components/providers/SiteProvider";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { profile, socials } from "@/lib/content";
+import { EmailLink } from "@/components/ui/EmailLink";
+import { copyText, launchEmail } from "@/lib/email";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 
 export function Contact() {
   const root = useRef<HTMLElement>(null);
@@ -34,12 +37,11 @@ export function Contact() {
   );
 
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
+    if (await copyText(profile.email)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = `mailto:${profile.email}`;
+    } else {
+      launchEmail({ to: profile.email });
     }
   };
 
@@ -48,7 +50,7 @@ export function Contact() {
       <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/2 h-[50vmax] w-[50vmax] -translate-x-1/2 rounded-full bg-coral/15 blur-[140px]" />
 
       <div className="container-x relative">
-        <p className="eyebrow mb-6">Have a project in mind?</p>
+        <SectionLabel className="mb-6">Have a project in mind?</SectionLabel>
         <h2 id="contact-title" className="cta-title type-display-xl">
           {["Let's", "create"].map((w, i) => (
             <span key={w} className="block overflow-hidden">
@@ -57,12 +59,12 @@ export function Contact() {
           ))}
         </h2>
 
-        <div className="contact-grid mt-16 grid gap-12 border-t border-line pt-12 sm:mt-24 md:grid-cols-3">
+        <div className="contact-grid mt-16 grid gap-12 pt-12 sm:mt-24 md:grid-cols-3">
           <div className="contact-col flex flex-col gap-3">
             <span className="eyebrow">Email</span>
-            <a href={`mailto:${profile.email}`} className="link-underline break-all text-lg transition-colors hover:text-coral sm:text-xl">
+            <EmailLink to={profile.email} className="link-underline break-all text-lg transition-colors hover:text-coral sm:text-xl">
               {profile.email}
-            </a>
+            </EmailLink>
             <button type="button" onClick={copy} className="link-underline self-start font-sans font-semibold text-xs uppercase tracking-[var(--tracking-label)] text-muted transition-colors hover:text-coral">
               {copied ? "Copied ✓" : "Copy address"}
             </button>
@@ -124,7 +126,7 @@ export function Contact() {
         </div>
       </div>
 
-      <footer className="container-x relative mt-24 flex flex-col items-start justify-between gap-6 border-t border-line py-8 sm:flex-row sm:items-center">
+      <footer className="container-x relative mt-24 flex flex-col items-start justify-between gap-6 py-8 sm:flex-row sm:items-center">
         <p className="font-sans tabular-nums text-xs text-muted">
           Designed &amp; built by <span className="text-paper">{profile.fullName}</span>
         </p>
