@@ -1,3 +1,4 @@
+import { MEDIA_ORIGIN } from "@/lib/media";
 import type { Metadata } from "next";
 import { MarkReady } from "@/components/providers/MarkReady";
 import { WorkHero } from "@/components/work/WorkHero";
@@ -8,7 +9,7 @@ import { PageTransition } from "@/components/ui/PageTransition";
 
 const title = "Selected Work";
 const description = `Case studies by ${profile.fullName}, ${profile.role} — brand identity, graphic design, packaging, UI/UX and motion for healthcare, retail, real estate, education and business brands.`;
-const ogImage = { url: "/assets/work/vinayaka/cover.png", width: 1536, height: 1024, alt: `Selected work by ${profile.fullName}` };
+const ogImage = { url: `${MEDIA_ORIGIN}/assets/work/vinayaka/cover.png`, width: 1536, height: 1024, alt: `Selected work by ${profile.fullName}` };
 
 export const metadata: Metadata = {
   title,

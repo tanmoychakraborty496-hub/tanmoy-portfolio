@@ -1,5 +1,6 @@
 "use client";
 
+import { MEDIA_ORIGIN } from "@/lib/media";
 import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float, useGLTF } from "@react-three/drei";
@@ -108,7 +109,7 @@ function StaticFallback() {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/images/tanmoy-avatar.webp"
+      src={`${MEDIA_ORIGIN}/images/tanmoy-avatar.webp`}
       // Same CORS mode as the preload and the 3D texture → one download.
       crossOrigin="anonymous"
       alt=""

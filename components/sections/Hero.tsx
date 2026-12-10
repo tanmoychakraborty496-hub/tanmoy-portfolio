@@ -1,5 +1,6 @@
 "use client";
 
+import { MEDIA_ORIGIN } from "@/lib/media";
 import dynamic from "next/dynamic";
 import { useRef } from "react";
 import { preload } from "react-dom";
@@ -24,8 +25,8 @@ export function Hero() {
   // Above-the-fold 3D textures: fetch in parallel with the scene's JS chunk.
   // crossOrigin matches three.js's TextureLoader, so the preloaded file is
   // reused instead of being downloaded a second time.
-  preload("/images/tanmoy-avatar.webp", { as: "image", fetchPriority: "high", crossOrigin: "anonymous" });
-  preload("/images/tanmoy-avatar-depth.png", { as: "image", crossOrigin: "anonymous" });
+  preload(`${MEDIA_ORIGIN}/images/tanmoy-avatar.webp`, { as: "image", fetchPriority: "high", crossOrigin: "anonymous" });
+  preload(`${MEDIA_ORIGIN}/images/tanmoy-avatar-depth.png`, { as: "image", crossOrigin: "anonymous" });
 
   const root = useRef<HTMLElement>(null);
   const { ready, scrollTo } = useSite();

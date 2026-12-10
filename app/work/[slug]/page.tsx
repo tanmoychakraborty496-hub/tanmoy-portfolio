@@ -1,3 +1,4 @@
+import { MEDIA_ORIGIN } from "@/lib/media";
 import type { Metadata } from "next";
 import Link from "@/components/ui/IntentLink";
 import { notFound } from "next/navigation";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const cs = caseStudies.find((c) => c.slug === slug);
   if (!cs) return {};
-  const image = cs.cover?.kind === "image" ? cs.cover.src : "/assets/work/vinayaka/cover.png";
+  const image = cs.cover?.kind === "image" ? cs.cover.src : `${MEDIA_ORIGIN}/assets/work/vinayaka/cover.png`;
   return {
     title: cs.title,
     description: cs.summary,

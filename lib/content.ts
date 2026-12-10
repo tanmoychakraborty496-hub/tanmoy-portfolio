@@ -1,3 +1,4 @@
+import { MEDIA_ORIGIN } from "@/lib/media";
 import { compareNewestFirst, formatPeriod, spanOf, type ProjectDate } from "./dates";
 import { color as palette } from "@/lib/tokens";
 
@@ -149,16 +150,16 @@ const img = (
 ): Media => ({ kind: "image", src, width, height, alt });
 
 /** Vinayaka Eye Care asset root. */
-const V = "/assets/work/vinayaka";
+const V = `${MEDIA_ORIGIN}/assets/work/vinayaka`;
 /** Per-project asset roots. */
-const FL = "/assets/work/florance";
-const SP = "/assets/work/summentor-pro";
-const BFM = "/assets/work/bharat-future-minds";
-const VV = "/assets/work/vedicvox";
-const DIT = "/assets/work/dadsintown";
-const AC = "/assets/work/apogee-chemistry";
-const SL = "/assets/work/sanjivani-laboratory";
-const IEC = "/assets/work/government-iec";
+const FL = `${MEDIA_ORIGIN}/assets/work/florance`;
+const SP = `${MEDIA_ORIGIN}/assets/work/summentor-pro`;
+const BFM = `${MEDIA_ORIGIN}/assets/work/bharat-future-minds`;
+const VV = `${MEDIA_ORIGIN}/assets/work/vedicvox`;
+const DIT = `${MEDIA_ORIGIN}/assets/work/dadsintown`;
+const AC = `${MEDIA_ORIGIN}/assets/work/apogee-chemistry`;
+const SL = `${MEDIA_ORIGIN}/assets/work/sanjivani-laboratory`;
+const IEC = `${MEDIA_ORIGIN}/assets/work/government-iec`;
 
 /** Click-to-play video with sound and controls, shown with its poster. */
 const vid = (
@@ -200,13 +201,13 @@ export const profile = {
   ],
   photos: {
     portrait: img(
-      "/assets/about/tanmoy-portrait.jpg",
+      `${MEDIA_ORIGIN}/assets/about/tanmoy-portrait.jpg`,
       899,
       1599,
       "Tanmoy Chakraborty, portrait",
     ),
     nature: img(
-      "/assets/about/tanmoy-nature.jpg",
+      `${MEDIA_ORIGIN}/assets/about/tanmoy-nature.jpg`,
       4032,
       3024,
       "Tanmoy Chakraborty on a motorbike in the hills",
@@ -285,7 +286,7 @@ export const services: {
     title: "Brand & Graphic",
     kicker: "Identity",
     visual: {
-      src: "/images/digital-and-web.png",
+      src: `${MEDIA_ORIGIN}/images/digital-and-web.png`,
       width: 1290,
       height: 860,
       alt: "Dark green stationery set with gold-foil crest — folder, cards, envelopes and wax seal",
@@ -307,7 +308,7 @@ export const services: {
     title: "Motion & Video",
     kicker: "Movement",
     visual: {
-      src: "/images/motion-and-video.png",
+      src: `${MEDIA_ORIGIN}/images/motion-and-video.png`,
       width: 824,
       height: 774,
       alt: "Video editing desk with a timeline on screen, monitors and warm studio lighting",
@@ -328,7 +329,7 @@ export const services: {
     title: "Digital & Web",
     kicker: "Interface",
     visual: {
-      src: "/images/Brand Identity.png",
+      src: `${MEDIA_ORIGIN}/images/Brand Identity.png`,
       width: 1024,
       height: 995,
       alt: "Website design shown on a laptop and a smartphone",
@@ -495,38 +496,38 @@ const caseStudyEntries: CaseStudyEntry[] = [
     ],
     tags: ["Branding", "Web visuals", "Social", "Strategy"],
     cover: img(
-      "/assets/work/karmatalks/cover.png",
+      `${MEDIA_ORIGIN}/assets/work/karmatalks/cover.png`,
       2048,
       1365,
       "KarmaTalks — Guidance for a better tomorrow, brand cover",
     ),
     gallery: [
       img(
-        "/assets/work/karmatalks/app-launch.jpeg",
+        `${MEDIA_ORIGIN}/assets/work/karmatalks/app-launch.jpeg`,
         1080,
         1080,
         "KarmaTalks — app launch creative",
       ),
       img(
-        "/assets/work/karmatalks/akashic-reading.jpeg",
+        `${MEDIA_ORIGIN}/assets/work/karmatalks/akashic-reading.jpeg`,
         1572,
         808,
         "KarmaTalks — Trusted Akashic reading experts",
       ),
       img(
-        "/assets/work/karmatalks/aura-scan.jpeg",
+        `${MEDIA_ORIGIN}/assets/work/karmatalks/aura-scan.jpeg`,
         1080,
         1080,
         "KarmaTalks — Scan your aura from home",
       ),
       img(
-        "/assets/work/karmatalks/black-magic-removal.jpeg",
+        `${MEDIA_ORIGIN}/assets/work/karmatalks/black-magic-removal.jpeg`,
         1200,
         1500,
         "KarmaTalks — Black magic removal app creative",
       ),
       img(
-        "/assets/work/karmatalks/naukri-story.jpeg",
+        `${MEDIA_ORIGIN}/assets/work/karmatalks/naukri-story.jpeg`,
         900,
         1600,
         "KarmaTalks — Naukri kab milegi story creative",
@@ -628,7 +629,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
     ],
     tags: ["Brand identity", "Social", "Campaigns", "Video"],
     cover: img(
-      "/assets/work/vinayaka/cover.png",
+      `${MEDIA_ORIGIN}/assets/work/vinayaka/cover.png`,
       1536,
       1024,
       "Vinayaka Eye Care logo — See better. Live better.",
@@ -812,7 +813,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
     ],
     tags: ["Healthcare", "Doctor campaigns", "Education", "Video"],
     cover: img(
-      "/assets/work/florance/cover.png",
+      `${MEDIA_ORIGIN}/assets/work/florance/cover.png`,
       1035,
       730,
       "Florance logo on a clinic wall",
@@ -895,7 +896,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
     ),
     gallery: [
       img(
-        "/assets/work/karmatalks/cover.png",
+        `${MEDIA_ORIGIN}/assets/work/karmatalks/cover.png`,
         2048,
         1365,
         "KarmaTalks — Guidance for a better tomorrow, brand cover",
@@ -913,7 +914,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
         "Apogee Chemistry Classes logo",
       ),
       img(
-        "/assets/work/freelancing-gfx/freelancing-gfx-banner.webp",
+        `${MEDIA_ORIGIN}/assets/work/freelancing-gfx/freelancing-gfx-banner.webp`,
         1672,
         941,
         "Freelancing GFX brand banner",
@@ -937,7 +938,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
         "Summentor Pro — India's ₹30 lakh crore MSME challenge",
       ),
       img(
-        "/assets/work/karmatalks/app-launch.jpeg",
+        `${MEDIA_ORIGIN}/assets/work/karmatalks/app-launch.jpeg`,
         1080,
         1080,
         "KarmaTalks — app launch creative",
@@ -1282,19 +1283,19 @@ export const caseStudies: CaseStudy[] = (() => {
 
 export const playground: Media[] = [
   img(
-    "/assets/work/karmatalks/akashic-reading.jpeg",
+    `${MEDIA_ORIGIN}/assets/work/karmatalks/akashic-reading.jpeg`,
     1572,
     808,
     "KarmaTalks — Trusted Akashic reading experts",
   ),
   img(
-    "/assets/work/vinayaka/images/social-media/spider-man-day.webp",
+    `${MEDIA_ORIGIN}/assets/work/vinayaka/images/social-media/spider-man-day.webp`,
     1200,
     1500,
     "Spider‑Man Day eyewear creative",
   ),
   img(
-    "/assets/work/karmatalks/aura-scan.jpeg",
+    `${MEDIA_ORIGIN}/assets/work/karmatalks/aura-scan.jpeg`,
     1080,
     1080,
     "KarmaTalks — Scan your aura from home",
@@ -1306,7 +1307,7 @@ export const playground: Media[] = [
     "Summentor Pro — Textile & women empowerment initiative",
   ),
   img(
-    "/assets/work/karmatalks/black-magic-removal.jpeg",
+    `${MEDIA_ORIGIN}/assets/work/karmatalks/black-magic-removal.jpeg`,
     1200,
     1500,
     "KarmaTalks — Black magic removal app creative",
@@ -1318,7 +1319,7 @@ export const playground: Media[] = [
     "Summentor Pro — 7 government schemes every MSME owner should know",
   ),
   img(
-    "/assets/work/karmatalks/naukri-story.jpeg",
+    `${MEDIA_ORIGIN}/assets/work/karmatalks/naukri-story.jpeg`,
     900,
     1600,
     "KarmaTalks — Naukri kab milegi story creative",
@@ -1330,7 +1331,7 @@ export const playground: Media[] = [
     "Summentor Pro — Happy MSME Day",
   ),
   img(
-    "/assets/work/vinayaka/images/social-media/ganesh-chaturthi-3d-clear-vision.webp",
+    `${MEDIA_ORIGIN}/assets/work/vinayaka/images/social-media/ganesh-chaturthi-3d-clear-vision.webp`,
     1080,
     1350,
     "Vinayaka Eye Care — 3D vision festive creative",
@@ -1435,21 +1436,21 @@ export const testimonials: Testimonial[] = [
       "Tanmoy understood our vision perfectly and translated it into a strong visual identity. The designs were creative, professional, and delivered on time.",
     name: "Prateek",
     role: "Founder, VedicVox",
-    photo: { src: "/assets/testimonials/prateek.jpg", width: 1080, height: 1080, position: "50% 30%" },
+    photo: { src: `${MEDIA_ORIGIN}/assets/testimonials/prateek.jpg`, width: 1080, height: 1080, position: "50% 30%" },
   },
   {
     quote:
       "Working with Tanmoy was a great experience. His thumbnail designs captured the essence of my travel stories and helped create a stronger visual identity for my channel.",
     name: "Avanish",
     role: "Travel Content Creator",
-    photo: { src: "/assets/testimonials/avanish.png", width: 1069, height: 1471, position: "50% 32%" },
+    photo: { src: `${MEDIA_ORIGIN}/assets/testimonials/avanish.png`, width: 1069, height: 1471, position: "50% 32%" },
   },
   {
     quote:
       "Tanmoy has an excellent eye for design and branding. Every creative was delivered on time, aligned with my requirements.",
     name: "Ananya",
     role: "Marketing Consultant",
-    photo: { src: "/assets/testimonials/ananya.png", width: 946, height: 1146, position: "55% 22%" },
+    photo: { src: `${MEDIA_ORIGIN}/assets/testimonials/ananya.png`, width: 946, height: 1146, position: "55% 22%" },
   },
 ];
 

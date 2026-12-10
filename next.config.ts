@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
   // both back on once the adapter supports them.
   cacheComponents: false,
   partialPrefetching: false,
+  // Images live in Cloudflare R2 (see lib/media.ts) and are resized by
+  // Cloudflare at the media domain, not by the Worker (lib/image-loader.ts).
+  images: {
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+  },
   // Projects merged into "DadsInTown — Creative & Digital Projects".
   async redirects() {
     return ["dadsintown-properties", "multi-client-agency-work", "motion-video"].map((slug) => ({
