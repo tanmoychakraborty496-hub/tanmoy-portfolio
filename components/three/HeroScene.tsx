@@ -109,6 +109,8 @@ function StaticFallback() {
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src="/images/tanmoy-avatar.webp"
+      // Same CORS mode as the preload and the 3D texture → one download.
+      crossOrigin="anonymous"
       alt=""
       className="absolute inset-0 m-auto h-full w-full object-contain [mask-image:radial-gradient(closest-side,black_60%,transparent)]"
     />
