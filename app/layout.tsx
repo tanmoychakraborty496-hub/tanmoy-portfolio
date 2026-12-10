@@ -1,3 +1,4 @@
+import { MEDIA_ORIGIN } from "@/lib/media";
 import type { Metadata, Viewport } from "next";
 import { Montserrat, Playfair_Display } from "next/font/google";
 import { color } from "@/lib/tokens";
@@ -53,13 +54,13 @@ export const metadata: Metadata = {
     title,
     description,
     siteName: profile.fullName,
-    images: [{ url: "/assets/work/vinayaka/cover.png", width: 1536, height: 1024, alt: "Selected work by Tanmoy Chakraborty" }],
+    images: [{ url: `${MEDIA_ORIGIN}/assets/work/vinayaka/cover.png`, width: 1536, height: 1024, alt: "Selected work by Tanmoy Chakraborty" }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["/assets/work/vinayaka/cover.png"],
+    images: [`${MEDIA_ORIGIN}/assets/work/vinayaka/cover.png`],
   },
   robots: { index: true, follow: true },
 };

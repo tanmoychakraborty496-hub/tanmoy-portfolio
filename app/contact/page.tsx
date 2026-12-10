@@ -1,3 +1,4 @@
+import { MEDIA_ORIGIN } from "@/lib/media";
 import type { Metadata } from "next";
 import { MarkReady } from "@/components/providers/MarkReady";
 import { ContactHero } from "@/components/contact/ContactHero";
@@ -23,13 +24,13 @@ export const metadata: Metadata = {
     description,
     url: "/contact",
     type: "website",
-    images: [{ url: "/images/tanmoy-avatar.webp", width: 1400, height: 1279, alt: profile.fullName }],
+    images: [{ url: `${MEDIA_ORIGIN}/images/tanmoy-avatar.webp`, width: 1400, height: 1279, alt: profile.fullName }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${title} — ${profile.fullName}`,
     description,
-    images: ["/images/tanmoy-avatar.webp"],
+    images: [`${MEDIA_ORIGIN}/images/tanmoy-avatar.webp`],
   },
 };
 

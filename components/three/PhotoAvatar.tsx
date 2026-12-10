@@ -1,5 +1,6 @@
 "use client";
 
+import { MEDIA_ORIGIN } from "@/lib/media";
 import { useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
@@ -26,7 +27,7 @@ import { color } from "@/lib/tokens";
  * HeroScene.tsx — this component is then not rendered.
  */
 
-const SRC = { color: "/images/tanmoy-avatar.webp", depth: "/images/tanmoy-avatar-depth.png" };
+const SRC = { color: `${MEDIA_ORIGIN}/images/tanmoy-avatar.webp`, depth: `${MEDIA_ORIGIN}/images/tanmoy-avatar-depth.png` };
 const ASPECT = 1312 / 1199; // original image aspect ratio
 const HEIGHT = 4.6; // world units
 const WIDTH = HEIGHT * ASPECT;
