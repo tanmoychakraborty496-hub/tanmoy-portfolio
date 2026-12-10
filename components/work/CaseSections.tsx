@@ -23,15 +23,36 @@ export function MediaMasonry({ media, label }: { media: Media[]; label: string }
 /**
  * Even grid — 1 column on phones, 2 from tablet up; capped on desktop so a
  * vertical video fits the viewport. Same tiles and reveal as MediaMasonry.
+ * `columns={1}`: a single centred column (e.g. one wide 16:9 video), full
+ * width on phones and tablets, capped at 1024px on desktop.
  */
-export function MediaGrid({ media, label }: { media: Media[]; label: string }) {
+export function MediaGrid({
+  media,
+  label,
+  columns = 2,
+}: {
+  media: Media[];
+  label: string;
+  columns?: 1 | 2;
+}) {
   if (!media.length) return null;
+  const single = columns === 1;
   return (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mx-auto lg:max-w-4xl" aria-label={label}>
+    <div
+      className={
+        single
+          ? "grid grid-cols-1 gap-5 lg:mx-auto lg:max-w-5xl"
+          : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mx-auto lg:max-w-4xl"
+      }
+      aria-label={label}
+    >
       {media.map((m, i) => (
         <Reveal key={i} y={60}>
           <div className="overflow-hidden rounded-card border border-line bg-surface-elevated">
-            <MediaView media={m} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 448px" />
+            <MediaView
+              media={m}
+              sizes={single ? "(max-width: 1024px) 100vw, 1024px" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 448px"}
+            />
           </div>
         </Reveal>
       ))}

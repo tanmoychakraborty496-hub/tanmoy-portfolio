@@ -112,6 +112,11 @@ export type CaseStudyEntry = {
   cover: Media | null;
   /** Main gallery (mixed images / videos), shown before any sections. */
   gallery: Media[];
+  /**
+   * Main gallery layout. Default "masonry" (1 / 2 / 3 columns). "wide" = one
+   * centred column, capped on desktop — e.g. a single 16:9 video.
+   */
+  galleryLayout?: "masonry" | "wide";
   /** Optional sub‑sections, each with its own mixed‑media gallery. */
   sections?: CaseSection[];
   /** Optional external links (live sites, client pages). */
@@ -145,6 +150,15 @@ const img = (
 
 /** Vinayaka Eye Care asset root. */
 const V = "/assets/work/vinayaka";
+/** Per-project asset roots. */
+const FL = "/assets/work/florance";
+const SP = "/assets/work/summentor-pro";
+const BFM = "/assets/work/bharat-future-minds";
+const VV = "/assets/work/vedicvox";
+const DIT = "/assets/work/dadsintown";
+const AC = "/assets/work/apogee-chemistry";
+const SL = "/assets/work/sanjivani-laboratory";
+const IEC = "/assets/work/government-iec";
 
 /** Click-to-play video with sound and controls, shown with its poster. */
 const vid = (
@@ -244,11 +258,12 @@ export const socials: { label: string; href: string | null }[] = [
 
 /**
  * Card visual for a service. Files live in public/images/ (spaces in the
- * names are fine — next/image encodes them). `tone` sets the card's ambient
+ * names are fine — next/image encodes them — but avoid "&": the image
+ * optimizer can't fetch such files and returns 404). `tone` sets the card's ambient
  * light: neutral, coral (cinematic) or green (digital studio).
  *
  * Note: "Brand Identity.png" contains the laptop/phone website mock-up and
- * "Digital & Web.png" the green stationery set, so each is used on the card
+ * "digital-and-web.png" the green stationery set, so each is used on the card
  * whose subject it shows. Swap the two `src` lines to follow the file names.
  */
 export type ServiceVisual = {
@@ -270,7 +285,7 @@ export const services: {
     title: "Brand & Graphic",
     kicker: "Identity",
     visual: {
-      src: "/images/Digital & Web.png",
+      src: "/images/digital-and-web.png",
       width: 1290,
       height: 860,
       alt: "Dark green stationery set with gold-foil crest — folder, cards, envelopes and wax seal",
@@ -292,7 +307,7 @@ export const services: {
     title: "Motion & Video",
     kicker: "Movement",
     visual: {
-      src: "/images/Motion & Video.png",
+      src: "/images/motion-and-video.png",
       width: 824,
       height: 774,
       alt: "Video editing desk with a timeline on screen, monitors and warm studio lighting",
@@ -380,7 +395,19 @@ const caseStudyEntries: CaseStudyEntry[] = [
           "Logo Design",
           "Caricatures",
         ],
-        media: [],
+        media: [
+          img(`${BFM}/images/social-media/hornbill-festival-tripura-culture.webp`, 1080, 1350, "Viksit Tripura’r Barta — Bengali post on Tripura’s tribal communities at the 27th Hornbill Festival, with an illustrated hornbill"),
+          img(`${BFM}/images/social-media/women-empowerment-new-direction.webp`, 1080, 1350, "Viksit Tripura’r Barta — Bengali post listing women‑empowerment measures, with a crowd of women"),
+          img(`${BFM}/images/social-media/tripura-flavours-saras-food-festival.webp`, 1080, 1350, "Viksit Tripura’r Barta — Bengali post on Tripura’s women entrepreneurs at the SARAS food festival in Delhi"),
+          img(`${BFM}/images/social-media/unakoti-hiv-aids-national-recognition.webp`, 1080, 1350, "Viksit Tripura’r Barta — Bengali post on Unakoti district’s national recognition for HIV‑AIDS prevention"),
+          img(`${BFM}/images/social-media/padma-shri-thanga-darlong-tribute.webp`, 1080, 1350, "Viksit Tripura’r Barta — Bengali death‑anniversary tribute to Padma Shri Thanga Darlong"),
+          img(`${BFM}/images/social-media/vote-first-then-refreshments.webp`, 1080, 1350, "Viksit Tripura’r Barta — Bengali typographic voting poster: “Vote first, then refreshments”"),
+          img(`${BFM}/images/social-media/civic-polls-women-representation.webp`, 1080, 1350, "Viksit Tripura’r Barta — Bengali post on women’s representation after the civic body elections"),
+          img(`${BFM}/images/social-media/cm-pm-meeting-development-demands.webp`, 1080, 1350, "Viksit Tripura’r Barta — Bengali post on the Chief Minister’s meeting with the Prime Minister and Tripura’s development demands"),
+          img(`${BFM}/images/social-media/indian-navy-day-wish.webp`, 1080, 1350, "Viksit Tripura’r Barta — Bengali Indian Navy Day greeting with a warship at sea"),
+          img(`${BFM}/images/social-media/pm-modi-76th-birthday-wish.webp`, 1080, 1350, "Viksit Tripura’r Barta — Bengali birthday greeting for Prime Minister Narendra Modi"),
+          vid(`${BFM}/videos/maha-ashtami-wish-card.mp4`, `${BFM}/videos/posters/maha-ashtami-wish-card.webp`, 1080, 1350, "Viksit Tripura’r Barta — animated Bengali Maha Ashtami greeting card"),
+        ],
       },
       {
         id: "athashe-abar-modi",
@@ -394,7 +421,9 @@ const caseStudyEntries: CaseStudyEntry[] = [
         title: "Dakbarta",
         kicker: "News media page",
         services: ["Social Media Graphics"],
-        media: [],
+        media: [
+          vid(`${BFM}/videos/dakbarta-mahalaya-greeting.mp4`, `${BFM}/videos/posters/dakbarta-mahalaya-greeting.webp`, 1080, 1880, "Dakbarta — animated Bengali Mahalaya greeting with a vintage radio and Durga mask"),
+        ],
       },
     ],
   },
@@ -402,63 +431,38 @@ const caseStudyEntries: CaseStudyEntry[] = [
     slug: "summentor-pro",
     title: "Summentor Pro",
     client: "Summentor Pro",
-    category: "Business consulting · Branding & Video",
-    categoryShort: "Consulting · Branding & Video",
+    category: "Business consulting · Branding & Social",
+    categoryShort: "Consulting · Branding & Social",
     categories: ["Brand Identity", "Graphic Design"],
     date: { start: "2026-05", end: "present", source: "CV — Professional Experience" },
     summary:
-      "Corporate branding, pitch decks and digital communication for MSME and business clients — with promotional and corporate video for presentations and campaigns.",
+      "Corporate branding, pitch decks and digital communication for MSME and business clients.",
     services: [
       "Corporate Branding",
       "Visual Identity",
       "Pitch Decks",
       "Digital Communication",
-      "Corporate Video",
     ],
-    tags: ["Branding", "MSME", "Pitch decks", "Video"],
+    tags: ["Branding", "MSME", "Pitch decks"],
     cover: img(
-      "/assets/work/summentor/cover.png",
+      `${SP}/cover.png`,
       1536,
       1024,
       "Summentor Pro brand cover",
     ),
     gallery: [
-      img(
-        "/assets/work/summentor/grow-together.png",
-        2160,
-        2700,
-        "Summentor Pro — Business don't grow alone",
-      ),
-      img(
-        "/assets/work/summentor/msme-network.png",
-        1080,
-        1350,
-        "Summentor Pro — Most MSMEs don't have a growth problem",
-      ),
-      img(
-        "/assets/work/summentor/funding-gap.png",
-        1080,
-        1350,
-        "Summentor Pro — India's ₹30 lakh crore MSME challenge",
-      ),
-      img(
-        "/assets/work/summentor/government-schemes.png",
-        1080,
-        1350,
-        "Summentor Pro — 7 government schemes every MSME owner should know",
-      ),
-      img(
-        "/assets/work/summentor/textile-women.png",
-        1080,
-        1350,
-        "Summentor Pro — Textile & women empowerment initiative",
-      ),
-      img(
-        "/assets/work/summentor/msme-day.png",
-        1080,
-        1350,
-        "Summentor Pro — Happy MSME Day",
-      ),
+      img(`${SP}/images/social-media/grow-together.webp`, 2160, 2700, "Summentor Pro — Business don't grow alone"),
+      img(`${SP}/images/social-media/msme-network.webp`, 1080, 1350, "Summentor Pro — Most MSMEs don't have a growth problem"),
+      img(`${SP}/images/social-media/funding-gap.webp`, 1080, 1350, "Summentor Pro — India's ₹30 lakh crore MSME challenge"),
+      img(`${SP}/images/social-media/government-schemes.webp`, 1080, 1350, "Summentor Pro — 7 government schemes every MSME owner should know"),
+      img(`${SP}/images/social-media/textile-women.webp`, 1080, 1350, "Summentor Pro — Textile & women empowerment initiative"),
+      img(`${SP}/images/social-media/msme-day.webp`, 1080, 1350, "Summentor Pro — Happy MSME Day"),
+      img(`${SP}/images/social-media/why-msmes-struggle-for-funding.webp`, 1080, 1350, "MSME Startup Innovation Summit — Why do so many MSMEs still struggle to get funding?"),
+      img(`${SP}/images/social-media/government-connections.webp`, 1080, 1350, "Summentor Pro — Government connections: why MSMEs need them"),
+      img(`${SP}/images/social-media/one-right-connection.webp`, 1080, 1350, "Summentor Pro — One right connection. Multiple possibilities."),
+      img(`${SP}/images/social-media/your-business-right-connections.webp`, 1080, 1350, "Summentor Pro — Your business. The right connections. More opportunities."),
+      img(`${SP}/images/social-media/csr-initiative-farmers-balasore.webp`, 1080, 1350, "Summentor Pro — CSR initiative for farmers in Balasore, Odisha"),
+      img(`${SP}/images/social-media/explore-strategic-engagement.webp`, 1080, 1350, "Summentor Pro — Explore strategic engagement"),
     ],
     links: [
       {
@@ -469,7 +473,6 @@ const caseStudyEntries: CaseStudyEntry[] = [
     results: [],
     highlights: [
       "Corporate branding, pitch decks and digital communication materials for MSME and business clients.",
-      "Promotional and corporate videos for presentations and digital marketing campaigns.",
       "Visual identity systems that keep branding consistent across marketing channels.",
     ],
   },
@@ -549,15 +552,17 @@ const caseStudyEntries: CaseStudyEntry[] = [
     services: ["YouTube Thumbnails", "Educational Visuals", "Digital Storytelling"],
     tags: ["YouTube", "Thumbnails", "Education"],
     cover: img(
-      "/assets/work/brands/vedicvox.png",
+      `${VV}/cover.png`,
       2048,
       1365,
       "VedicVox — Value matters, brand cover",
     ),
     gallery: [
-      ph("YouTube thumbnails", 16 / 9),
-      ph("Educational visual content", 4 / 5),
-      ph("Digital storytelling asset", 16 / 9),
+      img(`${VV}/images/youtube-thumbnails/indian-scientist-challenged-stephen-hawking.webp`, 1024, 576, "VedicVox Mystic Insights YouTube thumbnail — Indian scientist challenged Stephen Hawking"),
+      img(`${VV}/images/youtube-thumbnails/ramayan-unknown-facts.webp`, 1024, 576, "VedicVox YouTube thumbnail — Ramayan unknown facts in 19 minutes"),
+      img(`${VV}/images/youtube-thumbnails/spiritual-secrets-of-naag.webp`, 1024, 576, "VedicVox YouTube thumbnail — Spiritual secrets of Naag"),
+      img(`${VV}/images/youtube-thumbnails/live-in-relationship-brahmacharya-shiv.webp`, 1024, 576, "VedicVox Mystic Insights YouTube thumbnail — live‑in relationship, brahmacharya and Shiv (Hindi)"),
+      img(`${VV}/images/youtube-thumbnails/nasa-threat-vedic-scientist.webp`, 1024, 576, "VedicVox YouTube thumbnail — NASA threatened a Vedic scientist? (Hindi)"),
     ],
     results: [],
     highlights: [
@@ -581,11 +586,21 @@ const caseStudyEntries: CaseStudyEntry[] = [
       "Public Awareness Campaign",
     ],
     tags: ["Government", "Awareness", "AI video"],
-    cover: ph("IEC campaign — cover visual coming soon", 16 / 9, "video"),
+    cover: img(
+      `${IEC}/videos/posters/meena-didi-savings-story.webp`,
+      1280,
+      720,
+      "Illustrated still from the IEC awareness video — a mother cooking while her son studies at home",
+    ),
+    galleryLayout: "wide",
     gallery: [
-      ph("Awareness campaign video", 16 / 9, "video"),
-      ph("Awareness campaign video — vertical", 9 / 16, "video"),
-      ph("Visual communication content", 4 / 5),
+      vid(
+        `${IEC}/videos/meena-didi-savings-story.mp4`,
+        `${IEC}/videos/posters/meena-didi-savings-story.webp`,
+        1280,
+        720,
+        "AI‑generated Bengali awareness video — “The day Meena Didi understood the importance of savings”",
+      ),
     ],
     results: [],
     highlights: [
@@ -802,39 +817,42 @@ const caseStudyEntries: CaseStudyEntry[] = [
       730,
       "Florance logo on a clinic wall",
     ),
-    gallery: [
-      img(
-        "/assets/work/florance/top-specialists.jpeg",
-        905,
-        1280,
-        "Florance — Top specialist doctors now in Teliamura",
-      ),
-      img(
-        "/assets/work/florance/knee-campaign.jpeg",
-        1200,
-        1500,
-        "Florance — Bengali knee‑pain awareness creative",
-      ),
-      img(
-        "/assets/work/florance/teliamura-inauguration.jpeg",
-        1080,
-        1350,
-        "Florance — Diagnostic centre inauguration news update",
-      ),
-      img(
-        "/assets/work/florance/doctors-banner.jpeg",
-        1440,
-        720,
-        "Florance — Specialist doctors banner",
-      ),
-      img(
-        "/assets/work/florance/services-banner.jpeg",
-        1491,
-        558,
-        "Florance — Services and specialities banner",
-      ),
-      ph("Educational carousel — coming soon", 4 / 5),
-      ph("Patient‑awareness video — coming soon", 9 / 16, "video"),
+    gallery: [],
+    sections: [
+      {
+        id: "social-media-creatives",
+        title: "Social Media Creatives",
+        media: [
+          img(`${FL}/images/social-media/knee-pain-awareness-dr-rajib-kumar-das.webp`, 1200, 1500, "Florance — Bengali knee‑pain awareness creative with orthopaedic surgeon Dr. Rajib Kumar Das"),
+          img(`${FL}/images/social-media/diagnostic-centre-inauguration-teliamura.webp`, 1080, 1350, "Florance — Diagnostic centre inaugurated in Teliamura, news update"),
+          img(`${FL}/images/social-media/world-brain-tumor-day.webp`, 1350, 1688, "Florance — World Brain Tumor Day: “Tumors are treatable, with hope and early diagnosis”"),
+          img(`${FL}/images/social-media/ivf-never-become-a-mother.webp`, 1080, 1419, "Florance IVF — illustrated post: “How do I explain this feeling to someone who has never become a mother?”"),
+          img(`${FL}/images/social-media/migraine-awareness-dr-arijit-pal.webp`, 1080, 1350, "Florance — Bengali migraine‑awareness post with neurologist Dr. Arijit Pal"),
+          img(`${FL}/images/social-media/pediatric-cardiologist-dr-debasree-gangopadhyay.webp`, 1080, 1350, "Florance — Bengali post announcing paediatric cardiologist Dr. Debasree Gangopadhyay"),
+          img(`${FL}/images/social-media/doctor-talks-neurologist-dr-arijit-paul.webp`, 899, 1599, "Florance — “Doctor Talks” one‑on‑one with neurologist Dr. Arijit Paul, story creative"),
+          img(`${FL}/images/social-media/janmashtami-ivf.webp`, 1080, 1350, "Florance IVF — Happy Janmashtami family creative"),
+          img(`${FL}/images/social-media/teachers-day-mother-first-teacher.webp`, 1080, 1350, "Florance IVF — Bengali Teachers’ Day post: a mother is a child’s first teacher"),
+          img(`${FL}/images/social-media/crowded-market-bengali-creative.webp`, 1080, 1350, "Florance — Bengali post: a man at a crowded fish market, “Uff! What a crowd at the market today!”"),
+        ],
+      },
+      {
+        id: "print-media",
+        title: "Print Media",
+        media: [
+          img(`${FL}/images/print-media/top-specialists-teliamura-poster.webp`, 905, 1280, "Florance — “Top specialist doctors now in Teliamura” poster"),
+          img(`${FL}/images/print-media/specialist-doctors-banner.webp`, 1440, 720, "Florance — specialist doctors banner"),
+          img(`${FL}/images/print-media/services-and-specialities-banner.webp`, 1491, 558, "Florance — services and specialities banner"),
+        ],
+      },
+      {
+        id: "promotional-videos",
+        title: "Promotional Videos",
+        media: [
+          vid(`${FL}/videos/diagnostic-centre-specialist-consultation.mp4`, `${FL}/videos/posters/diagnostic-centre-specialist-consultation.webp`, 720, 1280, "Florance Diagnostic Centre — Bengali promo video: specialist doctor consultations, now in Teliamura"),
+          vid(`${FL}/videos/diagnostic-unit-tests-promo.mp4`, `${FL}/videos/posters/diagnostic-unit-tests-promo.webp`, 720, 1280, "Florance diagnostic unit — Bengali promo video: all the tests you need, book now"),
+          vid(`${FL}/videos/diagnostic-package-discount.mp4`, `${FL}/videos/posters/diagnostic-package-discount.webp`, 1080, 1350, "Florance — Bengali video: putting off health check‑ups because of cost? Special discount on diagnostic packages"),
+        ],
+      },
     ],
     links: [
       {
@@ -870,7 +888,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
     ],
     tags: ["Logos", "Identity", "Corporate", "Campaigns"],
     cover: img(
-      "/assets/work/summentor/cover.png",
+      `${SP}/cover.png`,
       1536,
       1024,
       "Summentor Pro brand cover",
@@ -883,37 +901,37 @@ const caseStudyEntries: CaseStudyEntry[] = [
         "KarmaTalks — Guidance for a better tomorrow, brand cover",
       ),
       img(
-        "/assets/work/brands/vedicvox.png",
+        `${VV}/cover.png`,
         2048,
         1365,
         "VedicVox — Value matters, brand cover",
       ),
       img(
-        "/assets/work/brands/apogee-chemistry.png",
+        `${AC}/cover.png`,
         1022,
         542,
         "Apogee Chemistry Classes logo",
       ),
       img(
-        "/assets/work/brands/freelancing-gfx.png",
+        "/assets/work/freelancing-gfx/freelancing-gfx-banner.webp",
         1672,
         941,
         "Freelancing GFX brand banner",
       ),
       img(
-        "/assets/work/summentor/grow-together.png",
+        `${SP}/images/social-media/grow-together.webp`,
         2160,
         2700,
         "Summentor Pro — Business don't grow alone",
       ),
       img(
-        "/assets/work/summentor/msme-network.png",
+        `${SP}/images/social-media/msme-network.webp`,
         1080,
         1350,
         "Summentor Pro — Most MSMEs don't have a growth problem",
       ),
       img(
-        "/assets/work/summentor/funding-gap.png",
+        `${SP}/images/social-media/funding-gap.webp`,
         1080,
         1350,
         "Summentor Pro — India's ₹30 lakh crore MSME challenge",
@@ -1016,13 +1034,21 @@ const caseStudyEntries: CaseStudyEntry[] = [
       {
         id: "social",
         title: "Social media creatives & campaigns",
-        description: "Social media campaigns and property marketing creatives.",
-        media: [],
+        description: "Social media creatives for client brands — product features, occasion posts, congratulations and event announcements.",
+        media: [
+          img(`${DIT}/images/social-media/dolphin-valve-independence-day.webp`, 1500, 1500, "Dolphin multi‑port valve — Independence Day social creative"),
+          img(`${DIT}/images/social-media/dolphin-valve-features.webp`, 1500, 1500, "Dolphin 25 NB multi‑port valve — product features creative"),
+          img(`${DIT}/images/social-media/anuprav-fpc-football-congratulations.webp`, 1600, 1600, "Anuprav Farmer Producer Company — congratulations creative on India’s football victory"),
+          img(`${DIT}/images/social-media/mass-drugs-disposal-programme.webp`, 1599, 899, "Mass drugs disposal programme — virtual inauguration announcement banner"),
+        ],
       },
       {
         id: "brand-identity",
         title: "Brand identity",
-        media: [],
+        media: [
+          img(`${DIT}/images/brand-identity/infrateck-letterhead-folder-mockup.webp`, 1600, 1200, "Infrateck letterhead design, shown in a folder mockup"),
+          img(`${DIT}/images/brand-identity/infrateck-letterhead-desk-mockup.webp`, 1600, 1200, "Infrateck letterhead design, shown on a desk mockup"),
+        ],
       },
       {
         id: "motion",
@@ -1049,9 +1075,98 @@ const caseStudyEntries: CaseStudyEntry[] = [
         description:
           "Concurrent creative accounts for healthcare, retail, corporate and edtech clients — from visual concepts and content production to final delivery.",
         date: { start: "2024", end: "present", source: "CV — Professional Experience (Multi‑Client Agency Work)" },
-        media: [],
+        media: [
+          img(`${DIT}/images/multi-client/youtube-thumbnail-kyoto-cherry-blossom.webp`, 1280, 720, "YouTube thumbnail — Exploring Kyoto: cherry blossom Kitano train"),
+          img(`${DIT}/images/multi-client/youtube-thumbnail-mumbai-to-russia.webp`, 1280, 720, "YouTube thumbnail — Mumbai to Russia travel vlog"),
+          img(`${DIT}/images/multi-client/youtube-thumbnail-dark-night-in-moscow-a.webp`, 1599, 899, "YouTube thumbnail — Dark night in Moscow: the night we never forgot"),
+          img(`${DIT}/images/multi-client/youtube-thumbnail-dark-night-in-moscow-b.webp`, 1599, 899, "YouTube thumbnail — Dark night in Moscow, alternate layout"),
+          img(`${DIT}/images/multi-client/youtube-thumbnail-who-is-better-a.webp`, 1599, 899, "YouTube thumbnail — Who is better? chess players"),
+          img(`${DIT}/images/multi-client/youtube-thumbnail-who-is-better-b.webp`, 1599, 899, "YouTube thumbnail — Who is better? chess players, alternate design"),
+          img(`${DIT}/images/multi-client/dolphin-valve-technical-specifications.webp`, 1125, 1401, "Dolphin 25 NB multi‑port valve — technical specifications sheet"),
+          img(`${DIT}/images/multi-client/sagar-product-catalogue-2023-ro.webp`, 1131, 1599, "Sagar product catalogue 2023 cover — RO water purifier"),
+          img(`${DIT}/images/multi-client/sagar-product-catalogue-2023-kitchen.webp`, 1131, 1599, "Sagar product catalogue 2023 cover — kitchen chimney"),
+        ],
       },
     ],
+  },
+  {
+    slug: "apogee-chemistry",
+    title: "Apogee Chemistry",
+    client: "Apogee Chemistry",
+    category: "Chemistry coaching · Social & Print",
+    categoryShort: "Coaching · Social & Print",
+    categories: ["Graphic Design"],
+    // No verified date yet.
+    date: null,
+    summary:
+      "Social media creatives and print mockups for Apogee Chemistry Classes, a chemistry coaching institute for JEE aspirants — exam‑season messages, results and topper congratulations, faculty promotion and outdoor advertising.",
+    services: ["Social Media Creatives", "Print & Outdoor Mockups"],
+    tags: ["Education", "Social", "Print"],
+    cover: img(`${AC}/cover.png`, 1022, 542, "Apogee Chemistry Classes logo"),
+    gallery: [],
+    sections: [
+      {
+        id: "social-media-creatives",
+        title: "Social Media Creatives",
+        layout: "grid-2",
+        media: [
+          img(`${AC}/images/social-media/jee-results-95-percentile.webp`, 2400, 2400, "Apogee Chemistry Classes — “1 in every 3 students secured 95%ile+” JEE results creative with student photos"),
+          img(`${AC}/images/social-media/topper-sudipta-debnath-99-59.webp`, 1200, 1200, "Apogee Chemistry Classes — congratulations to Sudipta Debnath, 99.59 percentile in chemistry, JEE Mains 2025"),
+          img(`${AC}/images/social-media/knowledge-is-your-superpower.webp`, 1200, 1200, "Apogee Chemistry Classes — “Knowledge is your only superpower” faculty creative"),
+          img(`${AC}/images/social-media/exam-wish-yudh-ki-taiyari.webp`, 2400, 2400, "Apogee Chemistry Classes — “Yudh ki taiyari karo Parth” exam‑season wish"),
+        ],
+      },
+      {
+        id: "print-media",
+        title: "Print Media",
+        layout: "grid-2",
+        media: [
+          img(`${AC}/images/print-media/testimonial-card-mockup.webp`, 2400, 1802, "Apogee Chemistry Classes — printed card mockup with a message from the faculty"),
+          img(`${AC}/images/print-media/billboard-crack-your-dream-exam.webp`, 736, 414, "Apogee Chemistry Classes — “Crack your dream exam” billboard mockup"),
+        ],
+      },
+    ],
+    results: [],
+    highlights: [],
+  },
+  {
+    slug: "sanjivani-laboratory",
+    title: "Sanjivani Laboratory",
+    client: "Sanjivani Laboratory",
+    category: "Healthcare · Social & Print",
+    categories: ["Graphic Design"],
+    // No verified date yet.
+    date: null,
+    summary:
+      "Bengali health‑awareness creatives for Sanjivani Laboratory — heart, kidney and liver care posts, a specialist consultation announcement and an anti‑drug, HIV‑prevention poster.",
+    services: ["Social Media Creatives", "Print Poster"],
+    tags: ["Healthcare", "Awareness", "Social"],
+    cover: null,
+    gallery: [],
+    sections: [
+      {
+        id: "social-media-creatives",
+        title: "Social Media Creatives",
+        media: [
+          img(`${SL}/images/social-media/heart-disease-warning-signs.webp`, 1080, 1350, "Sanjivani Laboratory — Bengali post: 8 warning signs of heart disease"),
+          img(`${SL}/images/social-media/healthy-heart-tips.webp`, 1080, 1350, "Sanjivani Laboratory — Bengali post: 8 ways to keep your heart healthy"),
+          img(`${SL}/images/social-media/kidney-disease-symptoms.webp`, 1080, 1350, "Sanjivani Laboratory — Bengali post: symptoms of kidney problems"),
+          img(`${SL}/images/social-media/healthy-kidney-tips.webp`, 1080, 1350, "Sanjivani Laboratory — Bengali post: 10 ways to keep your kidneys healthy"),
+          img(`${SL}/images/social-media/liver-warning-signs.webp`, 1080, 1350, "Sanjivani Laboratory — Bengali post: warning signs of liver disease"),
+          img(`${SL}/images/social-media/healthy-liver-tips.webp`, 1080, 1350, "Sanjivani Laboratory — Bengali post: 8 ways to keep your liver healthy"),
+          img(`${SL}/images/social-media/neurologist-dr-abir-lal-nath.webp`, 1080, 1350, "Sanjivani Laboratory — Bengali post on nerve disorders, consult neurologist Dr. Abir Lal Nath"),
+        ],
+      },
+      {
+        id: "print-media",
+        title: "Print Media",
+        media: [
+          img(`${SL}/images/print-media/stop-drugs-prevent-hiv-poster.webp`, 2000, 2990, "Sanjivani Laboratory — “Stop drugs. Prevent HIV.” Bengali awareness poster"),
+        ],
+      },
+    ],
+    results: [],
+    highlights: [],
   },
   {
     slug: "packaging-design",
@@ -1185,7 +1300,7 @@ export const playground: Media[] = [
     "KarmaTalks — Scan your aura from home",
   ),
   img(
-    "/assets/work/summentor/textile-women.png",
+    `${SP}/images/social-media/textile-women.webp`,
     1080,
     1350,
     "Summentor Pro — Textile & women empowerment initiative",
@@ -1197,7 +1312,7 @@ export const playground: Media[] = [
     "KarmaTalks — Black magic removal app creative",
   ),
   img(
-    "/assets/work/summentor/government-schemes.png",
+    `${SP}/images/social-media/government-schemes.webp`,
     1080,
     1350,
     "Summentor Pro — 7 government schemes every MSME owner should know",
@@ -1209,7 +1324,7 @@ export const playground: Media[] = [
     "KarmaTalks — Naukri kab milegi story creative",
   ),
   img(
-    "/assets/work/summentor/msme-day.png",
+    `${SP}/images/social-media/msme-day.webp`,
     1080,
     1350,
     "Summentor Pro — Happy MSME Day",

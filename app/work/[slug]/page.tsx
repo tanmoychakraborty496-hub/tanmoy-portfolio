@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudies } from "@/lib/content";
 import { MarkReady } from "@/components/providers/MarkReady";
-import { CaseSections, MediaMasonry } from "@/components/work/CaseSections";
+import { CaseSections, MediaGrid, MediaMasonry } from "@/components/work/CaseSections";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitReveal } from "@/components/ui/SplitReveal";
 import { CaseHero } from "@/components/work/CaseHero";
@@ -114,7 +114,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       {/* Gallery — masonry keeps every asset's original aspect ratio */}
       {cs.gallery.length ? (
         <section className="container-x mt-24 sm:mt-32">
-          <MediaMasonry media={cs.gallery} label={`${cs.title} gallery`} />
+          {cs.galleryLayout === "wide" ? (
+            <MediaGrid media={cs.gallery} label={`${cs.title} gallery`} columns={1} />
+          ) : (
+            <MediaMasonry media={cs.gallery} label={`${cs.title} gallery`} />
+          )}
         </section>
       ) : null}
 
