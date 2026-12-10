@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { useSite } from "@/components/providers/SiteProvider";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 
 const FAQS = [
   {
@@ -44,10 +45,7 @@ export function FAQ() {
       <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:gap-x-[clamp(3rem,6vw,6rem)] lg:gap-y-10">
         {/* Intro */}
         <div className="lg:col-start-1 lg:row-start-1">
-          <span className="inline-flex items-center gap-2 rounded-full border border-line-strong px-3.5 py-1.5 font-sans text-[0.68rem] font-semibold uppercase tracking-[var(--tracking-label)] text-paper/85">
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-coral" />
-            FAQ
-          </span>
+          <SectionLabel as="span">FAQ</SectionLabel>
           <h2
             id="faq-title"
             className="font-display mt-6 max-w-[14ch] text-[clamp(2.1rem,3.8vw,3.4rem)] font-semibold leading-[1.08] text-paper"

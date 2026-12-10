@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Media } from "@/lib/content";
 
 type Props = {
@@ -75,17 +75,76 @@ function VideoView({
   hoverPlay?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const userControlled = Boolean(media.controls);
+  // Click-to-play videos: the overlay play button shows until playback starts
+  // (and again after the video ends).
+  const [started, setStarted] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || hoverPlay) return;
+    if (!el || hoverPlay || userControlled) return;
     const io = new IntersectionObserver(
       ([entry]) => (entry.isIntersecting ? el.play().catch(() => {}) : el.pause()),
       { threshold: 0.25 },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [hoverPlay]);
+  }, [hoverPlay, userControlled]);
+
+  if (userControlled) {
+    // Click-to-play with sound: no autoplay, no loop, nothing fetched until
+    // played. Starting one pauses any other playing video on the page.
+    return (
+      <div className={fill ? "absolute inset-0" : "relative"}>
+        <video
+          ref={ref}
+          src={media.src}
+          poster={media.poster}
+          controls
+          playsInline
+          preload="none"
+          aria-label={media.alt}
+          width={media.width}
+          height={media.height}
+          onPlay={(e) => {
+            setStarted(true);
+            const self = e.currentTarget;
+            document.querySelectorAll("video").forEach((v) => {
+              if (v !== self && v.controls && !v.paused) v.pause();
+            });
+          }}
+          onEnded={() => setStarted(false)}
+          className={
+            fill
+              ? `absolute inset-0 h-full w-full bg-ink object-cover ${className}`
+              : `block h-auto w-full bg-ink ${className}`
+          }
+        />
+        {!started ? (
+          <button
+            type="button"
+            data-cursor="Play"
+            aria-label={`Play video: ${media.alt}`}
+            onClick={() => {
+              const el = ref.current;
+              if (!el) return;
+              setStarted(true);
+              el.play()
+                .then(() => el.focus({ preventScroll: true }))
+                .catch(() => setStarted(false));
+            }}
+            className="group/play absolute inset-0 flex items-center justify-center bg-ink/10 transition-colors duration-300 hover:bg-ink/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-coral"
+          >
+            <span className="flex h-16 w-16 items-center justify-center rounded-full border border-line-strong bg-ink/60 backdrop-blur transition-transform duration-300 group-hover/play:scale-110 sm:h-20 sm:w-20">
+              <svg width="20" height="22" viewBox="0 0 14 16" fill="none" aria-hidden className="translate-x-[2px]">
+                <path d="M13 8 1 15V1l12 7Z" fill="var(--color-coral)" />
+              </svg>
+            </span>
+          </button>
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <video

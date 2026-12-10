@@ -14,26 +14,38 @@ import { color } from "@/lib/tokens";
  *                       Defaults to Resend's test sender, which can only deliver
  *                       to the email address that owns the Resend account.
  *
+ * Local dev: put the variables in `.dev.vars` (see `.dev.vars.example`).
+ * Production: `npx wrangler secret put RESEND_API_KEY`.
+ *
  * Without RESEND_API_KEY the action reports "not-configured" (never a fake
  * success) and the form offers a pre-filled email / WhatsApp instead.
  */
+const MIN_FILL_MS = 2500;
+
 export async function submitContact(
   _prev: ContactState,
   formData: FormData,
 ): Promise<ContactState> {
   const values = readValues(formData);
 
-  // Spam traps: hidden honeypot field + minimum time on the form.
-  // Bots get a silent "success" so they don't retry.
+  // Spam trap 1: hidden honeypot field. Only bots fill it in, so they get a
+  // silent "success" (and stop retrying). People never see this path.
   const honeypot = String(formData.get("website") ?? "");
-  const startedAt = Number(formData.get("startedAt") ?? 0);
-  if (honeypot || (startedAt && Date.now() - startedAt < 2500)) {
+  if (honeypot) {
+    console.warn("[contact] Honeypot filled — submission dropped as spam.");
     return { status: "success" };
   }
 
   const errors = validate(values);
   if (Object.keys(errors).length) {
     return { status: "invalid", errors, values };
+  }
+
+  // Spam trap 2: minimum time on the form. A real person (e.g. using autofill)
+  // can trip this, so it is reported honestly and they can simply resend.
+  const startedAt = Number(formData.get("startedAt") ?? 0);
+  if (startedAt && Date.now() - startedAt < MIN_FILL_MS) {
+    return { status: "error", reason: "too-fast", values };
   }
 
   const apiKey = process.env.RESEND_API_KEY;

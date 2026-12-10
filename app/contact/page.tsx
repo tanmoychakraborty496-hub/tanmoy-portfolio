@@ -3,10 +3,12 @@ import { MarkReady } from "@/components/providers/MarkReady";
 import { ContactHero } from "@/components/contact/ContactHero";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { CopyEmail } from "@/components/contact/CopyEmail";
+import { EmailLink } from "@/components/ui/EmailLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { availability, profile, socials, whatsappHref } from "@/lib/content";
 import { PageTransition } from "@/components/ui/PageTransition";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 
 const title = "Contact";
 const description =
@@ -57,7 +59,7 @@ export default function ContactPage() {
         <section className="container-x mt-16 grid gap-20 sm:mt-24 lg:grid-cols-12 lg:gap-10" aria-label="Contact form and details">
           {/* Form */}
           <div className="min-w-0 lg:col-span-7">
-            <h2 className="eyebrow mb-12">Tell me about your project</h2>
+            <SectionLabel as="h2" className="mb-12">Tell me about your project</SectionLabel>
             <ContactForm />
           </div>
 
@@ -65,10 +67,10 @@ export default function ContactPage() {
           <aside className="min-w-0 lg:col-span-4 lg:col-start-9">
             <Reveal className="flex flex-col gap-14 lg:sticky lg:top-28" stagger={0.1}>
               <div>
-                <h2 className="eyebrow mb-5">Prefer to reach out directly?</h2>
-                <div className="flex flex-col divide-y divide-line border-y border-line">
+                <SectionLabel as="h2" className="mb-5">Prefer to reach out directly?</SectionLabel>
+                <div className="flex flex-col">
                   <DirectLink
-                    href={`mailto:${profile.email}`}
+                    email={profile.email}
                     kicker="Email"
                     value={profile.email}
                     cursor="Email"
@@ -85,14 +87,14 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <h2 className="eyebrow mb-5">Curriculum vitae</h2>
+                <SectionLabel as="h2" className="mb-5">Curriculum vitae</SectionLabel>
                 <a href={profile.cv} download="Tanmoy_Chakraborty_CV.pdf" data-cursor="CV" className="btn btn-outline">
                   Download CV
                 </a>
               </div>
 
               <div>
-                <h2 className="eyebrow mb-5">Open to</h2>
+                <SectionLabel as="h2" className="mb-5">Open to</SectionLabel>
                 <ul className="flex flex-col gap-5">
                   {availability.map((a) => (
                     <li key={a.title} className="flex gap-4">
@@ -107,7 +109,7 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <h2 className="eyebrow mb-5">Elsewhere</h2>
+                <SectionLabel as="h2" className="mb-5">Elsewhere</SectionLabel>
                 <ul className="flex flex-wrap gap-2.5">
                   {socials
                     .filter((s) => ["LinkedIn", "Instagram", "Behance"].includes(s.label))
@@ -126,7 +128,7 @@ export default function ContactPage() {
                             </svg>
                           </a>
                         ) : (
-                          <span className="btn border-dashed border-line-strong text-dim" title="Profile link coming soon">
+                          <span className="btn border-line-strong text-dim" title="Profile link coming soon">
                             {s.label} <span className="font-sans font-semibold text-[0.6rem] uppercase tracking-[var(--tracking-label)]">soon</span>
                           </span>
                         )}
@@ -146,24 +148,22 @@ export default function ContactPage() {
 
 function DirectLink({
   href,
+  email,
   kicker,
   value,
   cursor,
   external,
 }: {
-  href: string;
+  href?: string;
+  email?: string;
   kicker: string;
   value: string;
   cursor: string;
   external?: boolean;
 }) {
-  return (
-    <a
-      href={href}
-      data-cursor={cursor}
-      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className="group flex items-center justify-between gap-4 py-5"
-    >
+  const cls = "group flex items-center justify-between gap-4 py-5";
+  const inner = (
+    <>
       <span className="min-w-0">
         <span className="eyebrow block">{kicker}</span>
         <span className="mt-1.5 block truncate font-display text-xl font-medium transition-colors duration-300 group-hover:text-coral sm:text-2xl lg:text-xl 2xl:text-2xl">
@@ -175,6 +175,23 @@ function DirectLink({
           <path d="M1 7h12m0 0L7.5 1.5M13 7l-5.5 5.5" stroke="currentColor" strokeWidth="1.4" />
         </svg>
       </span>
+    </>
+  );
+  if (email) {
+    return (
+      <EmailLink to={email} data-cursor={cursor} className={cls}>
+        {inner}
+      </EmailLink>
+    );
+  }
+  return (
+    <a
+      href={href}
+      data-cursor={cursor}
+      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+      className={cls}
+    >
+      {inner}
     </a>
   );
 }

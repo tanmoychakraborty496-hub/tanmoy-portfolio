@@ -6,6 +6,7 @@ import { gsap, SplitText, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { useSite } from "@/components/providers/SiteProvider";
 import { ProjectCover } from "@/components/work/ProjectCover";
 import type { CaseStudy } from "@/lib/content";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 
 export function CaseHero({ cs }: { cs: CaseStudy }) {
   const root = useRef<HTMLElement>(null);
@@ -40,13 +41,13 @@ export function CaseHero({ cs }: { cs: CaseStudy }) {
   return (
     <section ref={root} className="case-reveal" style={{ visibility: "hidden" }}>
       <div className="container-x">
-        <div className="case-meta flex items-center gap-4">
+        <div className="case-meta @container flex flex-wrap items-center gap-x-4 gap-y-3">
           <Link href="/work" className="link-underline font-sans font-semibold text-xs uppercase tracking-[var(--tracking-label)] text-muted hover:text-coral">
             ← Work
           </Link>
-          <span className="h-px w-8 bg-line-strong" />
-          <span className="font-sans text-xs font-semibold tabular-nums text-coral">{cs.index}</span>
-          <span className="eyebrow">{cs.category}</span>
+          <SectionLabel as="span" fit mobileText={cs.categoryShort}>
+            {cs.category}
+          </SectionLabel>
         </div>
         <h1 className="case-title type-display mt-8 max-w-[16ch]">
           {cs.title}

@@ -3,12 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudies } from "@/lib/content";
 import { MarkReady } from "@/components/providers/MarkReady";
-import { CaseSections, MediaMasonry } from "@/components/work/CaseSections";
+import { CaseSections, MediaGrid, MediaMasonry } from "@/components/work/CaseSections";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitReveal } from "@/components/ui/SplitReveal";
 import { CaseHero } from "@/components/work/CaseHero";
 import { ResultsSlot } from "@/components/work/ResultsSlot";
 import { PageTransition } from "@/components/ui/PageTransition";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -97,7 +98,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             {cs.summary}
           </SplitReveal>
           {cs.highlights.length ? (
-            <Reveal className="mt-12 flex flex-col divide-y divide-line border-y border-line">
+            <Reveal className="mt-12 flex flex-col">
               {cs.highlights.map((h, i) => (
                 <p key={i} className="grid grid-cols-[2.5rem_1fr] gap-4 py-5 text-muted">
                   <span className="font-sans text-xs font-semibold tabular-nums text-coral">{String(i + 1).padStart(2, "0")}</span>
@@ -113,7 +114,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       {/* Gallery — masonry keeps every asset's original aspect ratio */}
       {cs.gallery.length ? (
         <section className="container-x mt-24 sm:mt-32">
-          <MediaMasonry media={cs.gallery} label={`${cs.title} gallery`} />
+          {cs.galleryLayout === "wide" ? (
+            <MediaGrid media={cs.gallery} label={`${cs.title} gallery`} columns={1} />
+          ) : (
+            <MediaMasonry media={cs.gallery} label={`${cs.title} gallery`} />
+          )}
         </section>
       ) : null}
 
@@ -125,16 +130,16 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       ) : null}
 
       {/* Next project */}
-      <section className="mt-28 border-t border-line sm:mt-40">
+      <section className="mt-28 sm:mt-40">
         <Link href={`/work/${next.slug}`} data-cursor="Next" className="container-x group flex flex-col gap-4 py-16 sm:py-24">
-          <span className="eyebrow">Next project — {next.index}</span>
+          <SectionLabel as="span" className="self-start">Next project — {next.index}</SectionLabel>
           <span className="type-display transition-colors duration-500 group-hover:text-coral">
             {next.title}
           </span>
         </Link>
       </section>
 
-      <footer className="container-x flex flex-col justify-between gap-4 border-t border-line py-8 sm:flex-row">
+      <footer className="container-x flex flex-col justify-between gap-4 py-8 sm:flex-row">
         <Link href="/work" className="link-underline font-sans font-semibold text-xs uppercase tracking-[var(--tracking-label)] text-muted hover:text-coral">
           ← All work
         </Link>

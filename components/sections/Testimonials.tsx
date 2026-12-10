@@ -133,10 +133,7 @@ function ClientShowcase() {
         <span aria-hidden className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-[rgba(150,200,160,0.08)] blur-3xl" />
 
         <div className="relative flex items-center justify-between gap-4">
-          <p className="eyebrow flex items-center gap-3 text-coral">
-            <span aria-hidden className="h-px w-8 bg-coral" />
-            Client testimonial
-          </p>
+          <SectionLabel>Client testimonial</SectionLabel>
           <p className="font-sans text-xs font-semibold tabular-nums text-muted" aria-hidden>
             <span className="text-paper">0{shown + 1}</span> / 0{testimonials.length}
           </p>
@@ -161,7 +158,7 @@ function ClientShowcase() {
                 <blockquote className="font-display max-w-[32ch] text-[clamp(1.55rem,2.6vw,2.5rem)] font-medium leading-[1.32] text-paper">
                   {t.quote}
                 </blockquote>
-                <figcaption className="flex flex-wrap items-end justify-between gap-6 border-t border-[rgba(165,200,175,0.14)] pt-6 [margin-top:clamp(2.5rem,5vw,4rem)]">
+                <figcaption className="flex flex-wrap items-end justify-between gap-6 pt-6 [margin-top:clamp(2.5rem,5vw,4rem)]">
                   <span className="flex items-center gap-4">
                     <span className="relative h-14 w-14 overflow-hidden rounded-full ring-1 ring-coral/40">
                       <Image
@@ -198,7 +195,9 @@ export function Testimonials() {
   return (
     <section id="process" className="relative section-y" aria-labelledby="process-title">
       <div className="container-x">
-        <SectionLabel index="07" title="Process & kind words" id="process-title" />
+        <SectionLabel as="h2" id="process-title">
+          Process &amp; kind words
+        </SectionLabel>
 
         <Reveal className="mt-14 grid gap-px overflow-hidden rounded-media border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {workflowSteps.map((s, i) => (
@@ -213,10 +212,7 @@ export function Testimonials() {
 
         {/* ── What Clients Say ── */}
         <div className="mt-[var(--space-section)]">
-          <p className="eyebrow flex items-center gap-3 text-coral">
-            <span aria-hidden className="h-px w-8 bg-coral" />
-            Testimonials
-          </p>
+          <SectionLabel>Testimonials</SectionLabel>
           <h2 id="testimonials-title" className="type-section mt-5">
             What Clients <span className="text-coral">Say</span>
           </h2>

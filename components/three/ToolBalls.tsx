@@ -5,6 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
 import {
   BallCollider,
+  CuboidCollider,
   Physics,
   RigidBody,
   type RapierRigidBody,
@@ -61,9 +62,44 @@ export default function ToolBalls({ active }: { active: boolean }) {
   );
 }
 
-function Balls() {
+/** Camera distance to the z = 0 plane (see <Canvas camera>). */
+const CAMERA_Z = 20;
+/** On narrow screens, balls are kept within ±MOBILE_DEPTH of z = 0. */
+const MOBILE_DEPTH = 1.2;
+
+/**
+ * Narrow canvases (phones): the cluster is wider than the view, so balls are
+ * sized to the canvas and held between invisible side walls. The walls sit
+ * inside the visible edge by the perspective enlargement at MOBILE_DEPTH, so
+ * a ball touching a wall still renders inside the viewport.
+ */
+function useMobileFit() {
   const { viewport } = useThree();
   const mobile = viewport.width < 12;
+  const magnify = CAMERA_Z / (CAMERA_Z - MOBILE_DEPTH);
+  return {
+    mobile,
+    halfWidth: viewport.width / 2 / magnify - 0.05,
+    ballScale: mobile ? Math.min(0.8, viewport.width * 0.09) : null,
+    pointerRadius: mobile ? Math.max(1.1, viewport.width * 0.16) : 2,
+  };
+}
+
+function MobileWalls({ halfWidth }: { halfWidth: number }) {
+  const t = 0.5; // wall half-thickness
+  const h = 40; // tall enough to cover the rise from below
+  return (
+    <RigidBody type="fixed" colliders={false}>
+      <CuboidCollider args={[t, h, 10]} position={[-(halfWidth + t), 0, 0]} />
+      <CuboidCollider args={[t, h, 10]} position={[halfWidth + t, 0, 0]} />
+      <CuboidCollider args={[halfWidth + 2 * t, h, t]} position={[0, 0, -(MOBILE_DEPTH + t)]} />
+      <CuboidCollider args={[halfWidth + 2 * t, h, t]} position={[0, 0, MOBILE_DEPTH + t]} />
+    </RigidBody>
+  );
+}
+
+function Balls() {
+  const { mobile, halfWidth, ballScale } = useMobileFit();
   // Repeat the set so the cluster feels full.
   const list = useMemo(() => {
     const reps = mobile ? 2 : 3;
@@ -77,18 +113,39 @@ function Balls() {
 
   return (
     <>
+      {mobile ? <MobileWalls key={halfWidth.toFixed(2)} halfWidth={halfWidth} /> : null}
       {list.map((t, i) => (
-        <Ball key={i} texture={textures[t.short + t.name]} scale={mobile ? 0.8 : [0.8, 1, 1.15][i % 3]} />
+        <Ball
+          key={i}
+          texture={textures[t.short + t.name]}
+          scale={ballScale ?? [0.8, 1, 1.15][i % 3]}
+          spawnHalfWidth={mobile ? halfWidth - (ballScale ?? 0.8) : null}
+        />
       ))}
     </>
   );
 }
 
-function Ball({ texture, scale }: { texture: THREE.Texture | null; scale: number }) {
+function Ball({
+  texture,
+  scale,
+  spawnHalfWidth,
+}: {
+  texture: THREE.Texture | null;
+  scale: number;
+  /** Mobile: start inside the walls (still rising from below). */
+  spawnHalfWidth: number | null;
+}) {
   const api = useRef<RapierRigidBody>(null);
   const vec = useMemo(() => new THREE.Vector3(), []);
   const r = THREE.MathUtils.randFloatSpread;
-  const position = useMemo<[number, number, number]>(() => [r(20), r(20) - 25, r(10) - 5], [r]);
+  const position = useMemo<[number, number, number]>(
+    () =>
+      spawnHalfWidth === null
+        ? [r(20), r(20) - 25, r(10) - 5]
+        : [r(spawnHalfWidth * 2), r(20) - 25, r(MOBILE_DEPTH * 2 - 0.4)],
+    [r, spawnHalfWidth],
+  );
 
   useFrame((_, delta) => {
     const body = api.current;
@@ -123,6 +180,7 @@ function Ball({ texture, scale }: { texture: THREE.Texture | null; scale: number
 }
 
 function Pointer() {
+  const { pointerRadius } = useMobileFit();
   const ref = useRef<RapierRigidBody>(null);
   const vec = useMemo(() => new THREE.Vector3(), []);
   useFrame(({ pointer, viewport }) => {
@@ -132,7 +190,7 @@ function Pointer() {
   });
   return (
     <RigidBody position={[100, 100, 100]} type="kinematicPosition" colliders={false} ref={ref}>
-      <BallCollider args={[2]} />
+      <BallCollider args={[pointerRadius]} />
     </RigidBody>
   );
 }

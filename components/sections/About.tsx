@@ -41,7 +41,9 @@ export function About() {
   return (
     <section ref={root} id="about" className="relative section-y" aria-labelledby="about-title">
       <div className="container-x">
-        <SectionLabel index="01" title="About me" id="about-title" />
+        <SectionLabel as="h2" id="about-title">
+          About me
+        </SectionLabel>
 
         {/* Headline — the section's primary element */}
         <SplitReveal
@@ -54,7 +56,7 @@ export function About() {
         </SplitReveal>
 
         {/* Description (left) · statistics 2×2 (right) on one 12-column grid */}
-        <div className="mt-[var(--space-block)] grid gap-12 border-t border-line pt-[var(--space-block)] lg:grid-cols-12 lg:gap-x-10">
+        <div className="mt-[var(--space-block)] grid gap-12 pt-[var(--space-block)] lg:grid-cols-12 lg:gap-x-10">
           <div className="lg:col-span-6">
             <div className="max-w-[62ch] space-y-6 text-lg leading-relaxed text-muted xl:text-xl">
               {profile.about.map((p, i) => (

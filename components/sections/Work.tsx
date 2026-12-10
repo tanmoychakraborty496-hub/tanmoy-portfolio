@@ -42,18 +42,6 @@ export function Work() {
             },
           });
 
-          // Progress bar
-          gsap.to(".work-progress", {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".work-pin",
-              start: "top top",
-              end: () => `+=${distance()}`,
-              scrub: true,
-            },
-          });
-
           // Per-card parallax on the image inside.
           gsap.utils.toArray<HTMLElement>(".work-card").forEach((card) => {
             const media = card.querySelector(".work-media-inner");
@@ -104,7 +92,9 @@ export function Work() {
       <div className="work-pin relative flex min-h-[100svh] flex-col justify-center overflow-hidden py-24 lg:h-[100svh] lg:py-0">
         <div className="container-x mb-10 flex flex-col gap-6 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <SectionLabel index="03" title="Selected work" id="work-title" />
+            <SectionLabel as="h2" id="work-title">
+          Selected work
+        </SectionLabel>
             <p className="type-section mt-6">
               Case <span className="text-coral">studies</span>
             </p>
@@ -125,9 +115,6 @@ export function Work() {
             <span className="font-sans tabular-nums text-xs text-muted">
               {String(caseStudies.length).padStart(2, "0")} projects · newest
               first
-            </span>
-            <span className="relative hidden h-px w-48 overflow-hidden bg-line lg:block">
-              <span className="work-progress absolute inset-0 origin-left scale-x-0 bg-coral" />
             </span>
           </div>
         </div>
@@ -216,10 +203,9 @@ export function Work() {
 /** Marks where the dated timeline ends and undated projects begin. */
 function UndatedDivider() {
   return (
-    <div className="flex shrink-0 items-center gap-4 pt-8 lg:w-40 lg:flex-col lg:items-start lg:justify-center lg:gap-6 lg:pt-0">
-      <span className="h-px w-10 bg-coral lg:h-24 lg:w-px" aria-hidden />
+    <div className="flex shrink-0 items-center gap-4 pt-8 lg:w-56 lg:flex-col lg:items-start lg:justify-center lg:gap-6 lg:pt-0">
       <div>
-        <p className="eyebrow !text-paper/80">Additional projects</p>
+        <SectionLabel>Additional projects</SectionLabel>
         <p className="mt-2 max-w-[14rem] text-xs leading-relaxed text-muted">
           Collections and projects without confirmed dates.
         </p>

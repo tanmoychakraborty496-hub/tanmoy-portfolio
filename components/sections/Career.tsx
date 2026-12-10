@@ -50,7 +50,9 @@ export function Career() {
   return (
     <section ref={root} id="career" className="relative section-y" aria-labelledby="career-title">
       <div className="container-x">
-        <SectionLabel index="05" title="Career & experience" id="career-title" />
+        <SectionLabel as="h2" id="career-title">
+          Career &amp; experience
+        </SectionLabel>
         <p className="type-section mt-6">
           My career <span className="text-coral">&amp;</span>
           <br />
