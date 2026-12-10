@@ -21,6 +21,25 @@ export function MediaMasonry({ media, label }: { media: Media[]; label: string }
 }
 
 /**
+ * Even grid — 1 column on phones, 2 from tablet up; capped on desktop so a
+ * vertical video fits the viewport. Same tiles and reveal as MediaMasonry.
+ */
+export function MediaGrid({ media, label }: { media: Media[]; label: string }) {
+  if (!media.length) return null;
+  return (
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mx-auto lg:max-w-4xl" aria-label={label}>
+      {media.map((m, i) => (
+        <Reveal key={i} y={60}>
+          <div className="overflow-hidden rounded-card border border-line bg-surface-elevated">
+            <MediaView media={m} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 448px" />
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+/**
  * Sub-sections of a case study, each with its own mixed-media gallery.
  * Sections without media show their text only; in development a dashed
  * note marks where to add media (hidden in production).
@@ -74,7 +93,11 @@ export function CaseSections({ sections }: { sections: CaseSection[] }) {
 
           {sec.media.length ? (
             <div className="mt-10 sm:mt-14">
-              <MediaMasonry media={sec.media} label={`${sec.title} gallery`} />
+              {sec.layout === "grid-2" ? (
+                <MediaGrid media={sec.media} label={`${sec.title} gallery`} />
+              ) : (
+                <MediaMasonry media={sec.media} label={`${sec.title} gallery`} />
+              )}
             </div>
           ) : process.env.NODE_ENV !== "production" ? (
             <p className="mt-8 rounded-card border border-dashed border-coral/40 p-5 text-sm text-muted">

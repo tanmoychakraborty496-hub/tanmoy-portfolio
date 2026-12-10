@@ -35,6 +35,11 @@ export type Media =
       width: number;
       height: number;
       alt: string;
+      /**
+       * true = click-to-play with sound and native controls (no autoplay,
+       * no loop, nothing downloaded until played). Default: muted ambient loop.
+       */
+      controls?: boolean;
     }
   | {
       /** Designed placeholder until the real asset is provided. */
@@ -61,6 +66,11 @@ export type CaseSection = {
   /** Its own CV date, when it has one. */
   date?: ProjectDate;
   media: Media[];
+  /**
+   * Gallery layout. Default "masonry" (1 / 2 / 3 columns). "grid-2" = an even
+   * 1 / 2‑column grid, e.g. four vertical videos as a clean 2×2 on desktop.
+   */
+  layout?: "masonry" | "grid-2";
   links?: { label: string; href: string }[];
 };
 
@@ -83,6 +93,8 @@ export type CaseStudyEntry = {
   parent?: string;
   /** Short descriptive line shown under the title. */
   category: string;
+  /** Optional shorter category for the case-study pill on phones (< 640px). Same meaning, fewer words. */
+  categoryShort?: string;
   /** Which /work filters this project appears under. */
   categories: WorkCategory[];
   /**
@@ -130,6 +142,18 @@ const img = (
   height: number,
   alt: string,
 ): Media => ({ kind: "image", src, width, height, alt });
+
+/** Vinayaka Eye Care asset root. */
+const V = "/assets/work/vinayaka";
+
+/** Click-to-play video with sound and controls, shown with its poster. */
+const vid = (
+  src: string,
+  poster: string,
+  width: number,
+  height: number,
+  alt: string,
+): Media => ({ kind: "video", src, poster, width, height, alt, controls: true });
 
 const ph = (
   label: string,
@@ -321,6 +345,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
     client: "Bharat Future Minds",
     parent: "Jarvis Consultancy",
     category: "Political & news media · Social, Motion & Video",
+    categoryShort: "Political & news · Social & Video",
     categories: ["Graphic Design", "Brand Identity"],
     date: { start: "2026-09", end: "present", source: "CV — Professional Experience" },
     summary:
@@ -378,6 +403,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
     title: "Summentor Pro",
     client: "Summentor Pro",
     category: "Business consulting · Branding & Video",
+    categoryShort: "Consulting · Branding & Video",
     categories: ["Brand Identity", "Graphic Design"],
     date: { start: "2026-05", end: "present", source: "CV — Professional Experience" },
     summary:
@@ -452,6 +478,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
     title: "KarmaTalks",
     client: "KarmaTalks",
     category: "Wellness platform · Branding & Campaigns",
+    categoryShort: "Wellness · Branding & Campaigns",
     categories: ["Brand Identity", "Graphic Design"],
     date: { start: "2025", end: "2026", source: "CV — Professional Experience" },
     summary:
@@ -514,6 +541,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
     title: "VedicVox",
     client: "VedicVox",
     category: "Education content · YouTube & Storytelling",
+    categoryShort: "Education · YouTube & Storytelling",
     categories: ["Graphic Design"],
     date: { start: "2024", end: "2025", source: "CV — Professional Experience" },
     summary:
@@ -541,6 +569,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
     title: "Government of Tripura — IEC Awareness Campaign",
     client: "Government of Tripura, with IPE Global Ltd.",
     category: "Public awareness · AI video & Visual communication",
+    categoryShort: "Public awareness · AI video & Visuals",
     categories: ["Graphic Design"],
     // The CV lists this under Selected Projects without dates.
     date: null,
@@ -578,6 +607,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
       "Social Media Design",
       "Marketing Creatives",
       "Campaign Design",
+      "Print Design",
       "Motion Graphics",
       "Video Editing",
     ],
@@ -588,38 +618,157 @@ const caseStudyEntries: CaseStudyEntry[] = [
       1024,
       "Vinayaka Eye Care logo — See better. Live better.",
     ),
-    gallery: [
-      img(
-        "/assets/work/vinayaka/ganesh-3d-vision.png",
-        1080,
-        1350,
-        "Vinayaka Eye Care — 3D experience, clear vision festive creative",
-      ),
-      img(
-        "/assets/work/vinayaka/spider-man-day.jpeg",
-        1200,
-        1500,
-        "Vinayaka Eye Care — Spider‑Man Day topical creative",
-      ),
-      img(
-        "/assets/work/vinayaka/myopia-awareness.png",
-        1080,
-        1350,
-        "Vinayaka Eye Care — Myopia awareness campaign",
-      ),
-      img(
-        "/assets/work/vinayaka/freedom-goal.png",
-        1080,
-        1350,
-        "Vinayaka Eye Care — Independence Day: Freedom means seeing your goal clearly",
-      ),
-      img(
-        "/assets/work/vinayaka/freedom-cricket.png",
-        1080,
-        1350,
-        "Vinayaka Eye Care — Freedom means staying focused on the game",
-      ),
-      ph("Promotional video — coming soon", 9 / 16, "video"),
+    gallery: [],
+    sections: [
+      {
+        id: "social-media-creatives",
+        title: "Social Media Creatives",
+        kicker: "Instagram & Facebook",
+        description:
+          "Festive, topical and awareness campaigns — from an Independence Day “Freedom means…” series to Raksha Bandhan countdowns and myopia awareness.",
+        services: ["Social Media Design", "Campaign Design", "Marketing Creatives"],
+        media: [
+          img(
+            `${V}/images/social-media/independence-day-freedom-explore.webp`,
+            1080,
+            1350,
+            "Independence Day post: a woman in sunglasses and a purple scarf by a blue coastline — “Freedom means going out and seeing the world.”",
+          ),
+          img(
+            `${V}/images/social-media/independence-day-freedom-goal.webp`,
+            1080,
+            1350,
+            "Independence Day post: a woman in spectacles smiling as she writes at a desk — “Freedom means seeing your goal clearly.”",
+          ),
+          img(
+            `${V}/images/social-media/independence-day-freedom-cricket.webp`,
+            1080,
+            1350,
+            "Independence Day post: a cricketer in sports sunglasses diving to take a catch — “Freedom means staying focused on the game.”",
+          ),
+          img(
+            `${V}/images/social-media/independence-day-see-clearly-live-freely.webp`,
+            1080,
+            1350,
+            "Campaign finale: four people in eyewear — a cricketer, a writer, a traveller and a hiker — under the headline “See clearly. Live freely.”",
+          ),
+          img(
+            `${V}/images/social-media/rakhi-tag-the-sibling.webp`,
+            1080,
+            1350,
+            "Raksha Bandhan countdown post: a brother and sister laughing on a sofa — “Tag the sibling who always steals your glasses. 6 days to go.”",
+          ),
+          img(
+            `${V}/images/social-media/rakhi-who-knows-better-contest.webp`,
+            1080,
+            1350,
+            "Raksha Bandhan contest post: two polaroid photos of siblings in eyewear beside a rakhi — “Who knows better? Win a pair of sunglasses. 4 days to go.”",
+          ),
+          img(
+            `${V}/images/social-media/ganesh-chaturthi-3d-clear-vision.webp`,
+            1080,
+            1350,
+            "Ganesh Chaturthi post: Lord Ganesha wearing 3D glasses in a cinema — “They got the 3D experience, you get the clear vision.”",
+          ),
+          img(
+            `${V}/images/social-media/myopia-awareness.webp`,
+            1080,
+            1350,
+            "Myopia awareness post: a father throws a ball that a child misses — “He didn’t miss the ball by chance, he just couldn’t see it clearly.”",
+          ),
+          img(
+            `${V}/images/social-media/spider-man-day.webp`,
+            1200,
+            1500,
+            "Spider‑Man Day post: Spider‑Man crouching on a street outside the Vinayaka Eye Care store, holding out oversized black spectacles.",
+          ),
+        ],
+      },
+      {
+        id: "print-media",
+        title: "Print Media",
+        kicker: "In‑store & outreach",
+        description:
+          "Vouchers, seasonal offers and the “Netra Sathi” eye‑care programme for auto‑rickshaw drivers — designed for print in English and Bengali.",
+        services: ["Print Design", "Campaign Design"],
+        media: [
+          img(
+            `${V}/images/print-media/rakhi-voucher-front.webp`,
+            2400,
+            1029,
+            "Raksha Bandhan discount voucher, front: “Tie the bond, frame the moment” with three spend‑and‑save tiers (₹500, ₹750 and ₹1,000 off) and a brother and sister in eyewear.",
+          ),
+          img(
+            `${V}/images/print-media/rakhi-voucher-back.webp`,
+            2400,
+            1029,
+            "Raksha Bandhan voucher, back: terms and conditions and the two Agartala store addresses.",
+          ),
+          img(
+            `${V}/images/print-media/christmas-buy-one-get-one.webp`,
+            1728,
+            1728,
+            "December offer: a woman holding up two pairs of frames beside a gift box of spectacles and a Christmas tree — “Buy 1, Get 1 Free. See more, spend less.”",
+          ),
+          img(
+            `${V}/images/print-media/durga-puja-sharodiya.webp`,
+            1672,
+            1672,
+            "Durga Puja (Sharodiya) greeting in Bengali: five women in spectacles at home, at work, at puja, at the gym and outdoors — “Style in every moment, confidence in every glance.”",
+          ),
+          img(
+            `${V}/images/print-media/netra-sathi-banner.webp`,
+            1016,
+            638,
+            "“Netra Sathi” banner in Bengali for auto‑rickshaw drivers: three drivers in front of auto‑rickshaws — “We’re with you. See well, stay well.”",
+          ),
+          img(
+            `${V}/images/print-media/netra-sathi-member-card.webp`,
+            1016,
+            638,
+            "Netra Sathi member ID card in Bengali, with fields for driver details and benefits such as free eye check‑ups, cataract screening and discounts on spectacles.",
+          ),
+        ],
+      },
+      {
+        id: "promotional-videos",
+        title: "Promotional Videos",
+        kicker: "Reels & motion",
+        description:
+          "Vertical reels for social media — the clinic’s optometrist explaining eye conditions and lens choices, cut together with motion graphics. Tap to play with sound.",
+        services: ["Motion Graphics", "Video Editing"],
+        layout: "grid-2",
+        media: [
+          vid(
+            `${V}/videos/eye-conditions-explainer.mp4`,
+            `${V}/videos/posters/eye-conditions-explainer.webp`,
+            720,
+            1280,
+            "Reel: the optometrist explains common eye conditions — myopia, hypermetropia, astigmatism, dry eye and cataract — with animated eye diagrams.",
+          ),
+          vid(
+            `${V}/videos/lens-materials-explainer.mp4`,
+            `${V}/videos/posters/lens-materials-explainer.webp`,
+            720,
+            1280,
+            "Reel: the optometrist compares polycarbonate and high‑index lenses, with motion graphics on lightweight, impact‑resistant lenses for children.",
+          ),
+          vid(
+            `${V}/videos/vision-explainer-space-animation.mp4`,
+            `${V}/videos/posters/vision-explainer-space-animation.webp`,
+            720,
+            1280,
+            "Reel: an animated satellite‑and‑rocket story leads into the optometrist explaining near and distance vision.",
+          ),
+          vid(
+            `${V}/videos/anti-glare-blue-cut-lenses.mp4`,
+            `${V}/videos/posters/anti-glare-blue-cut-lenses.webp`,
+            720,
+            1280,
+            "Reel: the optometrist in the Vinayaka Eye Care store explains anti‑glare and blue‑cut lenses, with animations of lens reflections and blue‑violet light.",
+          ),
+        ],
+      },
     ],
     links: [
       { label: "Instagram", href: "https://www.instagram.com/vinayakaeyecare" },
@@ -1024,7 +1173,7 @@ export const playground: Media[] = [
     "KarmaTalks — Trusted Akashic reading experts",
   ),
   img(
-    "/assets/work/vinayaka/spider-man-day.jpeg",
+    "/assets/work/vinayaka/images/social-media/spider-man-day.webp",
     1200,
     1500,
     "Spider‑Man Day eyewear creative",
@@ -1066,7 +1215,7 @@ export const playground: Media[] = [
     "Summentor Pro — Happy MSME Day",
   ),
   img(
-    "/assets/work/vinayaka/ganesh-3d-vision.png",
+    "/assets/work/vinayaka/images/social-media/ganesh-chaturthi-3d-clear-vision.webp",
     1080,
     1350,
     "Vinayaka Eye Care — 3D vision festive creative",

@@ -8,16 +8,17 @@
  * availability dot.
  *
  * `fit` (for long, variable text such as case-study categories) keeps the
- * label on one line on phones: below `sm` the padding and letter-spacing
- * tighten and the font size scales to the text's measured width and the width
- * of the nearest `@container`, never above the standard 0.68rem. From `sm` up it is
- * the standard pill.
+ * label on one line on phones. Padding, gap and letter-spacing stay standard;
+ * below `sm` only the font size scales to the text's measured width and the
+ * width of the nearest `@container`, between 10px and the standard 0.68rem.
+ * `mobileText` is an optional shorter wording shown below `sm` (the full
+ * `children` text shows from `sm` up). From `sm` up it is the standard pill.
  */
 type Tag = "h1" | "h2" | "h3" | "p" | "span";
 
 /** Montserrat 600 uppercase advance widths (1/1000 em), for `fit` labels. */
 const GLYPH: Record<string, number> = {"0":673,"1":381,"2":582,"3":578,"4":679,"5":580,"6":627,"7":608,"8":652,"9":627,"A":762,"B":761,"C":693,"D":826,"E":670,"F":637,"G":772,"H":810,"I":319,"J":527,"K":729,"L":599,"M":955,"N":810,"O":842,"P":719,"Q":842,"R":731,"S":629,"T":609,"U":789,"V":729,"W":1144,"X":682,"Y":693,"Z":663," ":276,"·":285,"&":703,"/":318,",":244,".":244,"-":386,"—":1000,"'":254,"(":347,")":348,"+":591};
-const FIT_TRACKING = 0.06; // em, phones only
+const FIT_TRACKING = 0.14; // em — the standard --tracking-label
 
 /** Rendered width of `text` in em (uppercase, FIT_TRACKING), with 3% headroom. */
 function emWidth(text: string) {
@@ -32,6 +33,7 @@ export function SectionLabel({
   id,
   tone = "coral",
   fit = false,
+  mobileText,
   className = "",
 }: {
   children: React.ReactNode;
@@ -39,19 +41,22 @@ export function SectionLabel({
   id?: string;
   tone?: "coral" | "live";
   fit?: boolean;
+  mobileText?: string;
   className?: string;
 }) {
-  const em = fit && typeof children === "string" ? emWidth(children) : 0;
+  const phoneText = mobileText ?? (typeof children === "string" ? children : null);
+  const em = fit && phoneText ? emWidth(phoneText) : 0;
   const base =
     "inline-flex max-w-full items-center rounded-full border border-line-strong py-1.5 font-sans font-semibold uppercase leading-[1.5] text-paper/85";
+  const spacing = "gap-2 px-3.5 tracking-[var(--tracking-label)]";
   const sizing = em
-    ? // Phones: font size = available width ÷ text width in em; 38px = padding + dot + gap + border + safety.
-      "gap-1.5 px-2.5 whitespace-nowrap tracking-[0.06em] text-[length:clamp(0.5rem,calc((100cqi_-_38px)_/_var(--label-em)),0.68rem)] sm:gap-2 sm:px-3.5 sm:tracking-[var(--tracking-label)] sm:text-[0.68rem]"
-    : "gap-2 px-3.5 text-[0.68rem] tracking-[var(--tracking-label)]";
+    ? // Phones: font size = available width ÷ text width in em, min 10px; 48px = padding + dot + gap + border + safety.
+      "text-[length:clamp(0.625rem,calc((100cqi_-_48px)_/_var(--label-em)),0.68rem)] sm:text-[0.68rem]"
+    : "text-[0.68rem]";
   return (
     <As
       id={id}
-      className={`${base} ${sizing} ${className}`}
+      className={`${base} ${spacing} ${sizing} ${className}`}
       style={em ? ({ "--label-em": em } as React.CSSProperties) : undefined}
     >
       {tone === "live" ? (
@@ -62,7 +67,14 @@ export function SectionLabel({
       ) : (
         <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-coral" />
       )}
-      <span className="min-w-0">{children}</span>
+      {fit && mobileText ? (
+        <span className="min-w-0">
+          <span className="sm:hidden">{mobileText}</span>
+          <span className="hidden sm:inline">{children}</span>
+        </span>
+      ) : (
+        <span className="min-w-0">{children}</span>
+      )}
     </As>
   );
 }

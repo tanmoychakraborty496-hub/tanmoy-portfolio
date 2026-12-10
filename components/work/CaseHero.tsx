@@ -45,7 +45,9 @@ export function CaseHero({ cs }: { cs: CaseStudy }) {
           <Link href="/work" className="link-underline font-sans font-semibold text-xs uppercase tracking-[var(--tracking-label)] text-muted hover:text-coral">
             ← Work
           </Link>
-          <SectionLabel as="span" fit>{cs.category}</SectionLabel>
+          <SectionLabel as="span" fit mobileText={cs.categoryShort}>
+            {cs.category}
+          </SectionLabel>
         </div>
         <h1 className="case-title type-display mt-8 max-w-[16ch]">
           {cs.title}
