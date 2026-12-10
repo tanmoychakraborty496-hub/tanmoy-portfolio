@@ -22,8 +22,10 @@ const ROLE_PAIRS = [
 
 export function Hero() {
   // Above-the-fold 3D textures: fetch in parallel with the scene's JS chunk.
-  preload("/images/tanmoy-avatar.webp", { as: "image", fetchPriority: "high" });
-  preload("/images/tanmoy-avatar-depth.png", { as: "image" });
+  // crossOrigin matches three.js's TextureLoader, so the preloaded file is
+  // reused instead of being downloaded a second time.
+  preload("/images/tanmoy-avatar.webp", { as: "image", fetchPriority: "high", crossOrigin: "anonymous" });
+  preload("/images/tanmoy-avatar-depth.png", { as: "image", crossOrigin: "anonymous" });
 
   const root = useRef<HTMLElement>(null);
   const { ready, scrollTo } = useSite();

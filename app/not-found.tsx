@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { MarkReady } from "@/components/providers/MarkReady";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 

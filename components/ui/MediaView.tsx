@@ -1,8 +1,41 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Media } from "@/lib/content";
+
+/**
+ * A video poster resized through the image optimizer (WebP, q75) instead of
+ * the full-size original: 828px wide for portrait videos, 1080px for wide ones.
+ */
+function optimizedPoster(src: string | undefined, width: number, height: number) {
+  if (!src) return undefined;
+  const target = width > height ? 1080 : 828;
+  // Fixed-width getImageProps returns the 2x URL as `src`, so ask for half.
+  const w = Math.round(Math.min(target, width) / 2);
+  return getImageProps({ src, alt: "", width: w, height: Math.round((w * height) / width) }).props.src;
+}
+
+/** True once the element is within `margin` of the viewport (then stays true). */
+function useNearViewport<T extends Element>(ref: React.RefObject<T | null>, margin = "800px") {
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: margin },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, margin, near]);
+  return near;
+}
 
 type Props = {
   media: Media;
@@ -79,6 +112,9 @@ function VideoView({
   // Click-to-play videos: the overlay play button shows until playback starts
   // (and again after the video ends).
   const [started, setStarted] = useState(false);
+  const poster = optimizedPoster(media.poster, media.width, media.height);
+  // Click-to-play posters are fetched only as the video nears the screen.
+  const near = useNearViewport(ref);
 
   useEffect(() => {
     const el = ref.current;
@@ -99,7 +135,7 @@ function VideoView({
         <video
           ref={ref}
           src={media.src}
-          poster={media.poster}
+          poster={near ? poster : undefined}
           controls
           playsInline
           preload="none"
@@ -150,7 +186,7 @@ function VideoView({
     <video
       ref={ref}
       src={media.src}
-      poster={media.poster}
+      poster={poster}
       muted
       loop
       playsInline

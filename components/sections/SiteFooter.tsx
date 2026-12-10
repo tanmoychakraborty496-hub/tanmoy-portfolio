@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { useSite } from "@/components/providers/SiteProvider";
 import { profile, socials, whatsappHref } from "@/lib/content";
 import { EmailLink } from "@/components/ui/EmailLink";
