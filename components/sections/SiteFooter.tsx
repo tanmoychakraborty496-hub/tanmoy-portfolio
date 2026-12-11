@@ -137,7 +137,7 @@ function FooterLink({
       href={href}
       className={cls}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      {...(download ? { download: true } : {})}
+      {...(download ? { download: "Tanmoy_Chakraborty_Senior_Graphic_Designer_CV.pdf" } : {})}
     >
       {inner}
     </a>
