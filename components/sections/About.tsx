@@ -73,7 +73,7 @@ export function About() {
             </dl>
             <div className="mt-10">
               <Magnetic>
-                <a href={profile.cv} download="Tanmoy_Chakraborty_CV.pdf" data-cursor="CV" className="btn btn-outline">
+                <a href={profile.cv} download="Tanmoy_Chakraborty_Senior_Graphic_Designer_CV.pdf" data-cursor="CV" className="btn btn-outline">
                   Download CV
                 </a>
               </Magnetic>
