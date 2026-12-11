@@ -1336,8 +1336,55 @@ export const playground: Media[] = [
     1350,
     "Vinayaka Eye Care — 3D vision festive creative",
   ),
-  ph("Illustration / caricature — coming soon", 1),
-  ph("Experimental animation — coming soon", 4 / 5, "video"),
+  img(
+    `${BFM}/images/social-media/ginger-sack-caricature.jpg`,
+    560,
+    520,
+    "Viksit Tripura’r Barta — caricature of a man running off with a sack of ginger",
+  ),
+  vid(
+    `${V}/videos/vision-explainer-space-animation.mp4`,
+    `${V}/videos/posters/vision-explainer-space-animation.webp`,
+    720,
+    1280,
+    "Vinayaka Eye Care — motion graphics reel: an animated satellite‑and‑rocket story about near and distance vision",
+  ),
+  img(
+    `${FL}/images/social-media/ivf-never-become-a-mother.webp`,
+    1080,
+    1419,
+    "Florance IVF — illustrated post on the feeling of becoming a mother",
+  ),
+  img(
+    `${BFM}/images/social-media/hornbill-festival-tripura-culture.webp`,
+    1080,
+    1350,
+    "Viksit Tripura’r Barta — Hornbill Festival post with an illustrated hornbill",
+  ),
+  img(
+    `${AC}/images/social-media/exam-wish-yudh-ki-taiyari.webp`,
+    2400,
+    2400,
+    "Apogee Chemistry Classes — “Yudh ki taiyari karo Parth” exam‑season wish",
+  ),
+  img(
+    `${DIT}/images/multi-client/sagar-product-catalogue-2023-kitchen.webp`,
+    1131,
+    1599,
+    "Sagar product catalogue 2023 cover — kitchen chimney",
+  ),
+  img(
+    `${SL}/images/print-media/stop-drugs-prevent-hiv-poster.webp`,
+    2000,
+    2990,
+    "Sanjivani Laboratory — “Stop drugs. Prevent HIV.” awareness poster",
+  ),
+  img(
+    `${VV}/images/youtube-thumbnails/ramayan-unknown-facts.webp`,
+    1024,
+    576,
+    "VedicVox — YouTube thumbnail: Ramayan unknown facts",
+  ),
 ];
 
 /* ───────────────────────── Career ───────────────────────── */

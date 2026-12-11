@@ -8,18 +8,25 @@ import { MediaView } from "@/components/ui/MediaView";
 import { playground } from "@/lib/content";
 
 /** Hand-placed scatter positions for the desktop board (percent of board). */
+// One entry per `playground` item, in the same order (three loose rows).
 const LAYOUT = [
-  { x: 3, y: 8, w: 24, r: -6 },
-  { x: 26, y: 4, w: 14, r: 4 },
-  { x: 41, y: 12, w: 16, r: -3 },
-  { x: 58, y: 5, w: 14, r: 6 },
-  { x: 74, y: 10, w: 17, r: -4 },
-  { x: 8, y: 44, w: 14, r: 5 },
-  { x: 23, y: 50, w: 12, r: -7 },
-  { x: 37, y: 47, w: 15, r: 3 },
-  { x: 54, y: 52, w: 14, r: -5 },
-  { x: 70, y: 46, w: 13, r: 8 },
-  { x: 85, y: 50, w: 11, r: -2 },
+  { x: 2, y: 5, w: 19, r: -6 },
+  { x: 23, y: 3, w: 11, r: 4 },
+  { x: 36, y: 8, w: 12, r: -3 },
+  { x: 50, y: 4, w: 11, r: 6 },
+  { x: 4, y: 37, w: 11, r: 5 },
+  { x: 19, y: 40, w: 11, r: -7 },
+  { x: 34, y: 35, w: 10, r: 3 },
+  { x: 48, y: 39, w: 11, r: -5 },
+  { x: 9, y: 66, w: 11, r: -4 },
+  { x: 25, y: 67, w: 13, r: 6 },
+  { x: 42, y: 63, w: 10, r: -2 },
+  { x: 63, y: 36, w: 11, r: 7 },
+  { x: 57, y: 67, w: 11, r: 4 },
+  { x: 74, y: 66, w: 12, r: -6 },
+  { x: 84, y: 4, w: 11, r: 5 },
+  { x: 80, y: 35, w: 11, r: -3 },
+  { x: 63, y: 9, w: 18, r: -4 },
 ];
 
 export function Playground() {
@@ -48,6 +55,8 @@ export function Playground() {
         const drags = Draggable.create(items, {
           bounds: board.current,
           inertia: true,
+          // Clicks on the video card's play button / controls play it instead of dragging.
+          dragClickables: false,
           edgeResistance: 0.75,
           onPress() {
             z += 1;
@@ -128,9 +137,15 @@ export function Playground() {
                   zIndex: i + 1,
                 }}
               >
-                <div className="pointer-events-none">
-                  <MediaView media={m} sizes="25vw" />
-                </div>
+                {m.kind === "video" ? (
+                  <div data-clickable="true">
+                    <MediaView media={m} sizes="25vw" />
+                  </div>
+                ) : (
+                  <div className="pointer-events-none">
+                    <MediaView media={m} sizes="25vw" />
+                  </div>
+                )}
               </div>
             );
           })}
