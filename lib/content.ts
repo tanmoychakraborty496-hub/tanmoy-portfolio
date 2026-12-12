@@ -378,7 +378,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
       "Caricatures",
     ],
     tags: ["Political media", "News media", "Social", "Motion"],
-    cover: null,
+    cover: img(`${BFM}/cover-logo.jpg`, 2400, 1500, "Bharat Future Minds logo on a red board, surrounded by its political media posters"),
     gallery: [],
     results: [],
     highlights: [
@@ -448,12 +448,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
       "Digital Communication",
     ],
     tags: ["Branding", "MSME", "Pitch decks"],
-    cover: img(
-      `${SP}/cover.png`,
-      1536,
-      1024,
-      "Summentor Pro brand cover",
-    ),
+    cover: img(`${SP}/cover-logo.jpg`, 2400, 1500, "Summentor Pro logo on a green board, surrounded by its social posts"),
     gallery: [
       img(`${SP}/images/social-media/grow-together.webp`, 2160, 2700, "Summentor Pro — Business don't grow alone"),
       img(`${SP}/images/social-media/msme-network.webp`, 1080, 1350, "Summentor Pro — Most MSMEs don't have a growth problem"),
@@ -498,12 +493,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
       "Creative Strategy",
     ],
     tags: ["Branding", "Web visuals", "Social", "Strategy"],
-    cover: img(
-      `${MEDIA_ORIGIN}/assets/work/karmatalks/cover.png`,
-      2048,
-      1365,
-      "KarmaTalks — Guidance for a better tomorrow, brand cover",
-    ),
+    cover: img(`${MEDIA_ORIGIN}/assets/work/karmatalks/cover-logo.jpg`, 2400, 1500, "KarmaTalks logo on a black board, surrounded by its app and astrology posts"),
     gallery: [
       img(
         `${MEDIA_ORIGIN}/assets/work/karmatalks/app-launch.jpeg`,
@@ -555,12 +545,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
       "YouTube thumbnails, educational visual content and digital storytelling assets for VedicVox.",
     services: ["YouTube Thumbnails", "Educational Visuals", "Digital Storytelling"],
     tags: ["YouTube", "Thumbnails", "Education"],
-    cover: img(
-      `${VV}/cover.png`,
-      2048,
-      1365,
-      "VedicVox — Value matters, brand cover",
-    ),
+    cover: img(`${VV}/cover-logo.jpg`, 2400, 1500, "VedicVox round logo sign, surrounded by its YouTube thumbnails"),
     gallery: [
       img(`${VV}/images/youtube-thumbnails/indian-scientist-challenged-stephen-hawking.webp`, 1024, 576, "VedicVox Mystic Insights YouTube thumbnail — Indian scientist challenged Stephen Hawking"),
       img(`${VV}/images/youtube-thumbnails/ramayan-unknown-facts.webp`, 1024, 576, "VedicVox YouTube thumbnail — Ramayan unknown facts in 19 minutes"),
@@ -590,12 +575,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
       "Public Awareness Campaign",
     ],
     tags: ["Government", "Awareness", "AI video"],
-    cover: img(
-      `${IEC}/videos/posters/meena-didi-savings-story.webp`,
-      1280,
-      720,
-      "Illustrated still from the IEC awareness video — a mother cooking while her son studies at home",
-    ),
+    cover: img(`${IEC}/cover-logo.jpg`, 2400, 1500, "Government of Tripura IEC campaign board with the TRESP, IPE Global and TRLM logos, surrounded by film stills"),
     galleryLayout: "wide",
     gallery: [
       vid(
@@ -631,12 +611,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
       "Video Editing",
     ],
     tags: ["Brand identity", "Social", "Campaigns", "Video"],
-    cover: img(
-      `${MEDIA_ORIGIN}/assets/work/vinayaka/cover.png`,
-      1536,
-      1024,
-      "Vinayaka Eye Care logo — See better. Live better.",
-    ),
+    cover: img(`${V}/cover-logo.jpg`, 2400, 1500, "Vinayaka Eye Care logo on a navy board, surrounded by its social posts and a phone"),
     gallery: [],
     sections: [
       {
@@ -815,12 +790,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
       "Video Creatives",
     ],
     tags: ["Healthcare", "Doctor campaigns", "Education", "Video"],
-    cover: img(
-      `${MEDIA_ORIGIN}/assets/work/florance/cover.png`,
-      1035,
-      730,
-      "Florance logo on a clinic wall",
-    ),
+    cover: img(`${FL}/cover-logo.jpg`, 2400, 1500, "Florance logo on a board, surrounded by its health awareness posts and a phone"),
     gallery: [],
     sections: [
       {
@@ -891,13 +861,9 @@ const caseStudyEntries: CaseStudyEntry[] = [
       "Social Media Design",
     ],
     tags: ["Logos", "Identity", "Corporate", "Campaigns"],
-    cover: img(
-      `${SP}/cover.png`,
-      1536,
-      1024,
-      "Summentor Pro brand cover",
-    ),
+    cover: img(`${MEDIA_ORIGIN}/assets/work/brand-identity/cover-logo.jpg`, 2400, 1500, "TC. brand identity board, surrounded by client logo cards"),
     gallery: [
+      img(`${SP}/cover.png`, 1536, 1024, "Summentor Pro brand cover"),
       img(
         `${MEDIA_ORIGIN}/assets/work/karmatalks/cover.png`,
         2048,
@@ -985,7 +951,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
       "Reels & Ads",
     ],
     tags: ["Web & UI/UX", "Social", "Motion", "Video"],
-    cover: null,
+    cover: img(`${DIT}/cover-logo.jpg`, 2400, 1500, "DadsInTown logo on a board, surrounded by its agency work"),
     gallery: [],
     links: [
       { label: "dadsintown.in", href: "https://dadsintown.in" },
@@ -1106,7 +1072,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
       "Social media creatives and print mockups for Apogee Chemistry Classes, a chemistry coaching institute for JEE aspirants — exam‑season messages, results and topper congratulations, faculty promotion and outdoor advertising.",
     services: ["Social Media Creatives", "Print & Outdoor Mockups"],
     tags: ["Education", "Social", "Print"],
-    cover: img(`${AC}/cover.png`, 1022, 542, "Apogee Chemistry Classes logo"),
+    cover: img(`${AC}/cover-logo.jpg`, 2400, 1500, "Apogee Chemistry Classes round logo sign, surrounded by its posts and billboard"),
     gallery: [],
     sections: [
       {
@@ -1145,7 +1111,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
       "Bengali health‑awareness creatives for Sanjivani Laboratory — heart, kidney and liver care posts, a specialist consultation announcement and an anti‑drug, HIV‑prevention poster.",
     services: ["Social Media Creatives", "Print Poster"],
     tags: ["Healthcare", "Awareness", "Social"],
-    cover: null,
+    cover: img(`${SL}/cover-logo.jpg`, 2400, 1500, "Sanjeevani Laboratory logo sign, surrounded by its lab designs"),
     gallery: [],
     sections: [
       {
@@ -1183,7 +1149,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
     summary: "Packaging designs, labels, product visuals and mockups.",
     services: ["Packaging Design", "Label Design", "Product Visuals", "Mockups"],
     tags: ["Packaging", "Labels", "Mockups"],
-    cover: null,
+    cover: img(`${MEDIA_ORIGIN}/assets/work/packaging-design/cover-logo.jpg`, 2400, 1500, "TC. packaging design label on a kraft box, surrounded by plain boxes and a round tin"),
     gallery: [],
     results: [],
     highlights: [],
@@ -1214,7 +1180,7 @@ const caseStudyEntries: CaseStudyEntry[] = [
       "Responsive Layouts",
     ],
     tags: ["UI/UX", "Web", "Dashboards"],
-    cover: null,
+    cover: img(`${MEDIA_ORIGIN}/assets/work/ui-design/cover-logo.jpg`, 2400, 1500, "TC. UI design board, surrounded by tablets and phones showing this portfolio"),
     gallery: [],
     results: [],
     highlights: [
