@@ -149,7 +149,7 @@ export function Work() {
                   <span className="font-display absolute left-6 top-4 text-[clamp(3rem,7vw,6.5rem)] font-bold leading-none text-paper">
                     {cs.index}
                   </span>
-                  <ul className="absolute bottom-5 left-6 right-6 flex flex-wrap gap-2">
+                  <ul className="absolute bottom-5 left-6 right-6 hidden flex-wrap gap-2 sm:flex">
                     {cs.tags.map((t) => (
                       <li
                         key={t}
@@ -194,6 +194,15 @@ export function Work() {
                     </span>
                   </div>
                 </div>
+
+                {/* Phones: tags sit below the cover so they never hide the logo. */}
+                <ul className="flex flex-wrap gap-2 sm:hidden">
+                  {cs.tags.map((t) => (
+                    <li key={t} className="tag">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
               </Link>
             </Fragment>
           ))}
