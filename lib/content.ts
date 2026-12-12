@@ -149,6 +149,9 @@ const img = (
   alt: string,
 ): Media => ({ kind: "image", src, width, height, alt });
 
+/** This portfolio's own screens, exported from its Figma file. */
+const UI = `${MEDIA_ORIGIN}/assets/work/ui-design/tanmoy-portfolio`;
+
 /** Vinayaka Eye Care asset root. */
 const V = `${MEDIA_ORIGIN}/assets/work/vinayaka`;
 /** Per-project asset roots. */
@@ -1218,7 +1221,23 @@ const caseStudyEntries: CaseStudyEntry[] = [
       "Wireframing, prototyping and responsive layouts in Figma and Framer.",
     ],
     sections: [
-      { id: "websites", title: "Website interfaces", media: [] },
+      {
+        id: "websites",
+        title: "Website interfaces",
+        description:
+          "The design of this portfolio, laid out in Figma — desktop and mobile screens built on shared colours and text styles.",
+        media: [
+          img(`${UI}/home-desktop-hero.webp`, 1440, 900, "Portfolio website, desktop home page — hero with name, portrait and navigation"),
+          img(`${UI}/home-mobile-hero.webp`, 628, 1359, "Portfolio website, mobile home page — hero with portrait and Download CV button"),
+          img(`${UI}/home-desktop-services.webp`, 1440, 900, "Portfolio website, desktop — What I Do section with three service cards"),
+          img(`${UI}/home-desktop-case-studies.webp`, 1440, 900, "Portfolio website, desktop — Case Studies section with project cards"),
+          img(`${UI}/home-mobile-case-studies.webp`, 628, 1359, "Portfolio website, mobile — Case Studies section with stacked project cards"),
+          img(`${UI}/home-desktop-playground.webp`, 1440, 1140, "Portfolio website, desktop — Playground section with scattered posters and creatives"),
+          img(`${UI}/contact-page-desktop.webp`, 1440, 900, "Portfolio website, desktop contact page — Let's create something meaningful"),
+          img(`${UI}/home-mobile-playground.webp`, 628, 1359, "Portfolio website, mobile — Playground section in two columns"),
+          img(`${UI}/work-page-desktop.webp`, 1440, 1700, "Portfolio website, desktop work page — Selected Work title, filters and first project"),
+        ],
+      },
       { id: "landing-pages", title: "Landing pages", media: [] },
       { id: "dashboards", title: "Dashboards", media: [] },
       { id: "explorations", title: "UI/UX explorations", media: [] },
