@@ -141,7 +141,12 @@ export function Work() {
                     </div>
                   </div>
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-80" />
-                  <span className="font-display absolute left-6 top-4 text-[clamp(3rem,7vw,6.5rem)] font-bold leading-none text-paper/90 mix-blend-difference">
+                  {/* Soft corner shade keeps the number readable over any cover. */}
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute left-0 top-0 h-[62%] w-[40%] bg-[radial-gradient(100%_100%_at_0_0,rgb(18_20_18/0.94)_0%,rgb(18_20_18/0.82)_35%,rgb(18_20_18/0.4)_65%,rgb(18_20_18/0.12)_85%,transparent_100%)]"
+                  />
+                  <span className="font-display absolute left-6 top-4 text-[clamp(3rem,7vw,6.5rem)] font-bold leading-none text-paper">
                     {cs.index}
                   </span>
                   <ul className="absolute bottom-5 left-6 right-6 flex flex-wrap gap-2">
